@@ -5,11 +5,20 @@ import { isPasswordUrl, USER_AGENT } from "./preflight.ts";
 import { OBSERVE_SCRIPT, SCROLL_SCRIPT, SNAPSHOT_SCRIPT, VITALS_SCRIPT } from "./scripts.ts";
 import type { NetworkEntry, PageCapture, PageSnapshot, Vitals } from "./types.ts";
 
-export async function launch(binding: Env["BROWSER"]): Promise<Browser> {
+/** Workers Free allows one new browser every 20 seconds, so visitors who overlap queue briefly instead of failing. */
+const LAUNCH_WAIT_MS = 25_000;
+
+export async function launch(binding: Env["BROWSER"], giveUpAt = Date.now() + LAUNCH_WAIT_MS): Promise<Browser> {
   try {
     return await puppeteer.launch(binding);
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
+    // Random extra delay so waiting audits don't all retry at the same moment.
+    const wait = 2000 + Math.random() * 2000;
+    if (/rate limit|429/i.test(message) && !/time limit/i.test(message) && Date.now() + wait < giveUpAt) {
+      await new Promise((resolve) => setTimeout(resolve, wait));
+      return launch(binding, giveUpAt);
+    }
     console.error("browser launch failed", message);
     throw new AuditError(429, `browser_unavailable: ${message.slice(0, 200)}`, "Our audit tool is very busy right now. Please try again in a few minutes.");
   }
