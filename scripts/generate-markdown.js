@@ -68,7 +68,7 @@ Multi-Vendor Marketplace for Shopify. Transform your Shopify store into a cooper
 
 ## Contact Us
 
-Get a consultation from our London team. Visit https://shopify.infiniteagenci.com to get started.`,
+Get a consultation from our London team. Visit https://shopify.infiniteagenci.com/contact/ to get started.`,
   },
   {
     path: "/services",
@@ -137,7 +137,7 @@ Get your products discovered on ChatGPT, Copilot, Gemini, and Perplexity.
 
 ## Contact Us
 
-Get a consultation from our London team. Visit https://shopify.infiniteagenci.com to get started.`,
+Get a consultation from our London team. Visit https://shopify.infiniteagenci.com/contact/ to get started.`,
   },
   {
     path: "/apps",
@@ -213,7 +213,7 @@ Perfect for producer co-ops, artisan collectives, and boutique vendor groups.
 
 ## Contact Us
 
-Need a custom Shopify app? Our London development team can build custom solutions. Visit https://shopify.infiniteagenci.com.`,
+Need a custom Shopify app? Our London development team can build custom solutions. Visit https://shopify.infiniteagenci.com/contact/.`,
   },
   {
     path: "/themes",
@@ -247,7 +247,7 @@ Yes. Because we build the themes ourselves, we can tailor any of them end-to-end
 
 ## Contact Us
 
-Want Glow on your store, or a bespoke theme built from scratch? Visit https://shopify.infiniteagenci.com to get started.`,
+Want Glow on your store, or a bespoke theme built from scratch? Visit https://shopify.infiniteagenci.com/contact/ to get started.`,
   },
   {
     path: "/themes/glow/documentation",
@@ -341,7 +341,7 @@ Theme settings > Premium theme > Free shipping threshold.
 
 ## Contact Us
 
-Want Glow set up and tuned for you? Visit https://shopify.infiniteagenci.com to get started.`,
+Want Glow set up and tuned for you? Visit https://shopify.infiniteagenci.com/contact/ to get started.`,
   },
   {
     path: "/themes/glow",
@@ -424,7 +424,7 @@ Yes. Glow was built by our team, so we can tailor it end-to-end or build a fully
 
 ## Contact Us
 
-Want Glow on your store? Visit https://shopify.infiniteagenci.com to get started.`,
+Want Glow on your store? Visit https://shopify.infiniteagenci.com/contact/ to get started.`,
   },
   {
     path: "/audit",

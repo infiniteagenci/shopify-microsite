@@ -1,0 +1,723 @@
+---
+/**
+ * The free audit tool: address form, progress, quick results and email gate.
+ * API strings contain text from the audited store, so the script only ever
+ * writes them with textContent into cloned <template>s.
+ */
+import Container from "../shared/Container.astro";
+---
+
+<section id="audit-tool" class="tool relative hero-padding-top pb-16">
+    <div class="glow" aria-hidden="true"></div>
+    <Container className="relative">
+        <div data-hero class="max-w-3xl mx-auto text-center">
+            <p class="eyebrow">Free Shopify audit</p>
+            <h1 class="text-hero text-heading-1 mb-6 text-balance">
+                How healthy is your <span class="text-gradient-brand">Shopify store?</span>
+            </h1>
+            <p class="text-lg text-heading-3 max-w-2xl mx-auto mb-8">
+                Get a plain-English check of your marketing, search visibility and speed,
+                including the apps that may be slowing your pages down.
+            </p>
+
+            <form data-audit-form class="text-left" action="/audits/" method="get">
+                <label for="audit-store" class="block text-base font-medium text-heading-1 mb-2 sm:pl-5">
+                    Your Shopify store address
+                </label>
+                <div class="search">
+                    <input
+                        id="audit-store"
+                        name="store"
+                        type="text"
+                        inputmode="url"
+                        autocapitalize="off"
+                        autocomplete="url"
+                        autocorrect="off"
+                        spellcheck="false"
+                        maxlength="200"
+                        placeholder="mystore.com"
+                        aria-describedby="audit-store-hint"
+                        required
+                    />
+                    <button type="submit" class="btn-primary">Run my free audit →</button>
+                </div>
+                <p id="audit-store-hint" class="text-sm text-heading-3 mt-3 text-center">
+                    Your own domain or mystore.myshopify.com. No login or admin access needed.
+                </p>
+                <p data-audit-error class="error" role="alert"></p>
+                <noscript>
+                    <p class="error">The free audit needs JavaScript. Please switch it on and reload.</p>
+                </noscript>
+            </form>
+        </div>
+
+        <div data-progress class="box progress" hidden>
+            <div class="bar" aria-hidden="true"><span></span></div>
+            <p class="text-base font-semibold text-heading-1">Checking your store</p>
+            <p class="text-base text-heading-3" data-progress-message aria-live="polite"></p>
+            <p class="text-sm text-heading-3 mt-3">This usually takes 10 to 40 seconds. Please keep this page open.</p>
+        </div>
+
+        <div data-results class="results" hidden>
+            <div class="text-center">
+                <p class="eyebrow">Your quick results</p>
+                <h2 data-results-heading tabindex="-1" class="results-heading text-heading-1"></h2>
+                <div class="overall">
+                    <div class="ring" data-ring>
+                        <span class="ring-number text-heading-1" data-overall></span>
+                        <span class="text-sm text-heading-3">out of 100</span>
+                    </div>
+                    <p class="verdict" data-overall-verdict></p>
+                </div>
+                <p class="text-sm text-heading-3 max-w-xl mx-auto">
+                    Based on one automated test of your public homepage and one product page.
+                </p>
+            </div>
+
+            <div class="sections" data-sections></div>
+
+            <article class="bloat" aria-labelledby="bloat-title">
+                <p class="eyebrow">App bloat</p>
+                <h3 id="bloat-title" class="bloat-title text-heading-1" data-bloat-title></h3>
+                <dl class="stats" data-bloat-stats>
+                    <div><dt data-count-label></dt><dd data-count></dd></div>
+                    <div data-simple-tile><dt data-simple-label></dt><dd data-simple></dd></div>
+                    <div data-kb-tile><dt>of JavaScript added, roughly</dt><dd data-kb></dd></div>
+                </dl>
+                <p class="text-base text-heading-2" data-bloat-summary></p>
+                <p class="text-base text-heading-3 mt-3" data-bloat-advice></p>
+                <ul class="chips" data-apps aria-label="Apps we found"></ul>
+            </article>
+
+            <div class="box gate">
+                <div data-report-intro>
+                    <h3 class="gate-title text-heading-1">Get the full report</h3>
+                    <p class="text-base text-heading-3 mt-2">We'll email you a free PDF with:</p>
+                    <ul class="gate-list text-heading-2">
+                        <li>every finding, not just the highlights</li>
+                        <li>an app-by-app breakdown</li>
+                        <li>a prioritised action plan</li>
+                    </ul>
+                </div>
+                <form data-report-form method="post" action="/audits/">
+                    <label for="report-name">Your name</label>
+                    <input id="report-name" name="name" type="text" autocomplete="name" maxlength="80" required />
+                    <label for="report-email">Email address</label>
+                    <input id="report-email" name="email" type="email" autocomplete="email" maxlength="254" required />
+                    <div class="trap" aria-hidden="true">
+                        <label for="report-website">Leave this empty</label>
+                        <input id="report-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+                    </div>
+                    <p data-report-error class="error" role="alert"></p>
+                    <button type="submit" class="btn-primary w-full">Email me the report →</button>
+                    <p class="text-sm text-heading-3 mt-3">
+                        We'll email the report and may follow up about it.
+                    </p>
+                </form>
+                <div data-report-done class="done" tabindex="-1" hidden>
+                    <p class="gate-title text-heading-1">Your report is on its way</p>
+                    <p class="text-base text-heading-2 mt-2">
+                        We're sending it to <strong data-sent-to></strong>. It should arrive within a few
+                        minutes. If you can't see it, check your spam folder.
+                    </p>
+                    <a class="btn-secondary mt-5" href="/contact/?topic=Audit%20follow-up">Talk to us →</a>
+                </div>
+            </div>
+
+            <div class="text-center mt-8">
+                <button type="button" class="btn-secondary" data-reset>Check another store</button>
+            </div>
+        </div>
+    </Container>
+
+    <template data-section-template>
+        <article class="box section-card">
+            <div class="flex items-start justify-between gap-3">
+                <h3 class="card-title text-heading-1" data-title></h3>
+                <p class="score"><span data-score></span><small>/100</small></p>
+            </div>
+            <p class="verdict verdict-sm" data-verdict></p>
+            <p class="text-base font-medium text-heading-2 mt-3" data-headline></p>
+            <ul class="findings" data-findings></ul>
+        </article>
+    </template>
+
+    <template data-finding-template>
+        <li class="finding">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path></path></svg>
+            <div>
+                <p class="status" data-status></p>
+                <p class="text-base font-medium text-heading-1" data-title></p>
+                <p class="text-sm text-heading-3" data-detail></p>
+            </div>
+        </li>
+    </template>
+
+    <template data-app-template>
+        <li class="chip text-heading-1"></li>
+    </template>
+</section>
+
+<script>
+    import { postJson, type FindingStatus, type QuickAudit } from "../../utils/api";
+
+    const root = document.querySelector<HTMLElement>("#audit-tool")!;
+    const $ = <T extends Element = HTMLElement>(selector: string, from: ParentNode = root) =>
+        from.querySelector<T>(selector)!;
+    const clone = (selector: string) =>
+        $<HTMLTemplateElement>(selector).content.firstElementChild!.cloneNode(true) as HTMLElement;
+
+    const hero = $("[data-hero]");
+    const form = $<HTMLFormElement>("[data-audit-form]");
+    const input = $<HTMLInputElement>("#audit-store");
+    const runButton = $<HTMLButtonElement>("button", form);
+    const error = $("[data-audit-error]");
+    const progress = $("[data-progress]");
+    const message = $("[data-progress-message]");
+    const results = $("[data-results]");
+    const reportForm = $<HTMLFormElement>("[data-report-form]");
+    const reportButton = $<HTMLButtonElement>("button", reportForm);
+    const reportError = $("[data-report-error]");
+    const reportDone = $("[data-report-done]");
+    const reportIntro = $("[data-report-intro]");
+
+    const runLabel = runButton.textContent!;
+    const reportLabel = reportButton.textContent!;
+    let auditId = "";
+
+    const steps = [
+        "Visiting your homepage",
+        "Looking at a product page",
+        "Spotting the apps and scripts that load",
+        "Checking titles, descriptions and product data",
+        "Checking how search engines and AI tools can read your store",
+        "Looking at mobile setup and page weight",
+        "Putting your summary together",
+    ];
+
+    const statuses: Record<FindingStatus, { label: string; path: string }> = {
+        good: { label: "Good", path: "M4 10.5l4 4 8-9" },
+        warn: { label: "Could be better", path: "M10 4v7M10 15.5v.01" },
+        bad: { label: "Needs fixing", path: "M5 5l10 10M15 5L5 15" },
+    };
+
+    const rate = (score: number): [FindingStatus, string] =>
+        score >= 80 ? ["good", "In good shape"] : score >= 50 ? ["warn", "Room to improve"] : ["bad", "Needs attention"];
+
+    function setBusy(button: HTMLButtonElement, busy: boolean, label: string) {
+        // aria-disabled, not disabled, so keyboard focus stays on the button
+        button.setAttribute("aria-disabled", String(busy));
+        button.textContent = label;
+    }
+
+    const isBusy = (button: HTMLButtonElement) => button.getAttribute("aria-disabled") === "true";
+
+    function render(audit: QuickAudit) {
+        // Let long addresses wrap before a dot rather than in the middle of a word
+        $("[data-results-heading]").replaceChildren(
+            "Results for ",
+            ...audit.store.split(/(?=\.)/).flatMap((part) => [document.createElement("wbr"), part]),
+        );
+
+        const [state, verdict] = rate(audit.overall);
+        const ring = $("[data-ring]");
+        ring.style.setProperty("--score", String(audit.overall));
+        ring.dataset.state = state;
+        $("[data-overall]").textContent = String(audit.overall);
+        const overallVerdict = $("[data-overall-verdict]");
+        overallVerdict.textContent = verdict;
+        overallVerdict.dataset.state = state;
+
+        $("[data-sections]").replaceChildren(
+            ...audit.sections.map((section) => {
+                const card = clone("[data-section-template]");
+                const [cardState, cardVerdict] = rate(section.score);
+                card.dataset.state = cardState;
+                $("[data-title]", card).textContent = section.title;
+                $("[data-score]", card).textContent = String(section.score);
+                $("[data-verdict]", card).textContent = cardVerdict;
+                $("[data-headline]", card).textContent = section.headline;
+                $("[data-findings]", card).replaceChildren(
+                    ...section.findings.map((finding) => {
+                        const row = clone("[data-finding-template]");
+                        const status = statuses[finding.status] ?? statuses.warn;
+                        row.dataset.state = finding.status;
+                        $("path", row).setAttribute("d", status.path);
+                        $("[data-status]", row).textContent = status.label;
+                        $("[data-title]", row).textContent = finding.title;
+                        $("[data-detail]", row).textContent = finding.detail;
+                        return row;
+                    }),
+                );
+                return card;
+            }),
+        );
+
+        renderApps(audit.apps);
+    }
+
+    function renderApps({ count, simpleCount, jsKb, names }: QuickAudit["apps"]) {
+        $("[data-bloat-title]").textContent =
+            count === 0
+                ? "No app bloat spotted"
+                : count === 1
+                  ? "1 app is adding code to your pages"
+                  : `${count} apps are adding code to your pages`;
+
+        $("[data-bloat-stats]").hidden = count === 0;
+        $("[data-count]").textContent = String(count);
+        $("[data-count-label]").textContent = count === 1 ? "app found" : "apps found";
+        $("[data-simple]").textContent = String(simpleCount);
+        $("[data-simple-label]").textContent = simpleCount === 1 ? "does a simple job" : "do simple jobs";
+        $("[data-kb-tile]").hidden = jsKb <= 0;
+        $("[data-kb]").textContent = `${Math.round(jsKb).toLocaleString("en-GB")} KB`;
+
+        let summary: string;
+        if (count === 0) {
+            summary =
+                "We didn't spot any third-party Shopify apps loading on the pages we tested. Some apps only load elsewhere, such as in the cart.";
+        } else if (simpleCount === 0) {
+            summary =
+                count === 1
+                    ? "It doesn't look like a basic add-on, but check it still earns its place."
+                    : "None of them look like basic add-ons, but check each one still earns its place.";
+        } else if (count === 1) {
+            summary = "It does a simple job that your theme or a small custom build could probably handle.";
+        } else {
+            summary =
+                simpleCount === 1
+                    ? "1 of them does a simple job that your theme or a small custom build could probably handle."
+                    : `${simpleCount} of them do simple jobs that could probably be handled together.`;
+        }
+        $("[data-bloat-summary]").textContent = summary;
+        $("[data-bloat-advice]").textContent =
+            (count === 0 ? "Worth keeping in mind: small" : "Small") +
+            " apps for basics such as FAQs, trust badges and size charts add up, and they can often be combined into a single Shopify app or custom build.";
+
+        const list = $("[data-apps]");
+        list.hidden = names.length === 0;
+        list.replaceChildren(
+            ...names.map((name) => {
+                const chip = clone("[data-app-template]");
+                chip.textContent = name;
+                return chip;
+            }),
+        );
+    }
+
+    function resetReport() {
+        reportError.textContent = "";
+        reportForm.hidden = false;
+        reportIntro.hidden = false;
+        reportDone.hidden = true;
+        setBusy(reportButton, false, reportLabel);
+    }
+
+    form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        if (isBusy(runButton)) return;
+        error.textContent = "";
+        const store = input.value.trim();
+        if (!store) {
+            error.textContent = "Please type your store address, for example mystore.com.";
+            input.focus();
+            return;
+        }
+
+        setBusy(runButton, true, "Checking…");
+        input.readOnly = true;
+        progress.hidden = false;
+        let step = 0;
+        message.textContent = steps[0] + "…";
+        const started = Date.now();
+        const timer = setInterval(() => {
+            const text =
+                Date.now() - started > 40000
+                    ? "Still working. Some stores take a little longer."
+                    : steps[++step % steps.length] + "…";
+            if (message.textContent !== text) message.textContent = text;
+        }, 4000);
+        progress.scrollIntoView({ block: "nearest" });
+
+        try {
+            const audit = await postJson<QuickAudit>("/api/audits", { store });
+            auditId = audit.id;
+            resetReport();
+            render(audit);
+            hero.hidden = true;
+            results.hidden = false;
+            const heading = $("[data-results-heading]");
+            heading.focus({ preventScroll: true });
+            root.scrollIntoView();
+        } catch (problem) {
+            error.textContent = (problem as Error).message;
+            input.focus();
+        } finally {
+            clearInterval(timer);
+            progress.hidden = true;
+            message.textContent = "";
+            input.readOnly = false;
+            setBusy(runButton, false, runLabel);
+        }
+    });
+
+    reportForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        if (isBusy(reportButton)) return;
+        reportError.textContent = "";
+        const fields = Object.fromEntries(new FormData(reportForm)) as Record<string, string>;
+        const id = auditId;
+
+        setBusy(reportButton, true, "Sending…");
+        try {
+            await postJson(`/api/audits/${encodeURIComponent(id)}/report`, fields);
+            window.gtag_report_conversion?.();
+            if (id !== auditId) return;
+            $("[data-sent-to]").textContent = fields.email.trim();
+            reportForm.hidden = true;
+            reportIntro.hidden = true;
+            reportDone.hidden = false;
+            reportDone.focus();
+        } catch (problem) {
+            if (id === auditId) reportError.textContent = (problem as Error).message;
+        } finally {
+            if (id === auditId) setBusy(reportButton, false, reportLabel);
+        }
+    });
+
+    $("[data-reset]").addEventListener("click", () => {
+        auditId = "";
+        results.hidden = true;
+        hero.hidden = false;
+        input.value = "";
+        root.scrollIntoView();
+        input.focus({ preventScroll: true });
+    });
+
+    input.value = (new URLSearchParams(location.search).get("store") ?? "").slice(0, 200);
+
+    declare global {
+        interface Window {
+            gtag_report_conversion?: () => void;
+        }
+    }
+</script>
+
+<style>
+    .tool {
+        --good: #146c34;
+        --warn: #92400e;
+        --bad: #b91c1c;
+        overflow-wrap: anywhere;
+    }
+    :global(.dark) .tool {
+        --good: #4ade80;
+        --warn: #fbbf24;
+        --bad: #f87171;
+    }
+    [data-state="good"] { --state: var(--good); }
+    [data-state="warn"] { --state: var(--warn); }
+    [data-state="bad"] { --state: var(--bad); }
+
+    .glow {
+        position: absolute;
+        inset: 0 0 auto;
+        height: 34rem;
+        background:
+            radial-gradient(40rem 22rem at 20% 20%, color-mix(in srgb, var(--color-primary) 18%, transparent), transparent 70%),
+            radial-gradient(40rem 22rem at 80% 35%, color-mix(in srgb, var(--color-gradient-end) 20%, transparent), transparent 70%);
+        pointer-events: none;
+    }
+    .eyebrow {
+        font-size: var(--text-sm);
+        font-weight: var(--font-weight-semibold);
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--color-primary);
+        margin-bottom: 0.75rem;
+    }
+
+    .search {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    input {
+        width: 100%;
+        min-width: 0;
+        min-height: 3rem;
+        padding: 0.75rem 1rem;
+        font-size: var(--text-base);
+        font-weight: var(--font-weight-normal);
+        color: var(--color-text-primary);
+        background: var(--color-bg-elevated);
+        border: 1px solid color-mix(in srgb, var(--color-text-primary) 35%, transparent);
+        border-radius: var(--radius-lg);
+    }
+    input::placeholder {
+        color: var(--color-text-tertiary);
+        opacity: 0.75;
+    }
+    .search input {
+        min-height: 3.5rem;
+        font-size: var(--text-lg);
+        border-radius: var(--radius-full);
+        padding-inline: 1.25rem;
+    }
+    .search button {
+        min-height: 3.5rem;
+        white-space: nowrap;
+    }
+    @media (min-width: 640px) {
+        .search { flex-direction: row; }
+        .search input { flex: 1; }
+    }
+    [aria-disabled="true"] {
+        cursor: progress;
+        opacity: 0.7;
+    }
+    .error {
+        margin-top: 0.75rem;
+        font-size: var(--text-base);
+        font-weight: var(--font-weight-medium);
+        color: var(--bad);
+    }
+    .error:empty { margin: 0; }
+
+    .progress {
+        max-width: 40rem;
+        margin: 2rem auto 0;
+        text-align: center;
+        scroll-margin: 2rem;
+    }
+    .bar {
+        height: 0.25rem;
+        margin-bottom: 1.25rem;
+        overflow: hidden;
+        border-radius: var(--radius-full);
+        background: var(--color-border-strong);
+    }
+    .bar span {
+        display: block;
+        width: 35%;
+        height: 100%;
+        border-radius: inherit;
+        background: linear-gradient(90deg, var(--color-primary), var(--color-gradient-end));
+        animation: sweep 1.8s ease-in-out infinite;
+    }
+    @keyframes sweep {
+        from { transform: translateX(-100%); }
+        to { transform: translateX(290%); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .bar span { animation: none; width: 100%; opacity: 0.6; }
+    }
+
+    .results-heading {
+        width: fit-content;
+        margin-inline: auto;
+        padding: 0;
+        font-size: var(--text-2xl);
+        line-height: var(--leading-tight);
+        font-weight: var(--font-weight-bold);
+        text-wrap: balance;
+    }
+    @media (min-width: 640px) {
+        .results-heading { font-size: var(--text-3xl); }
+    }
+    /* Focused by script to announce the results; it is not a control */
+    .results-heading:focus { outline: none; }
+    .overall { margin: 1.5rem 0 1rem; }
+    .ring {
+        --score: 0;
+        position: relative;
+        isolation: isolate;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        width: 10rem;
+        height: 10rem;
+        margin: 0 auto 0.75rem;
+        border-radius: 50%;
+        background: conic-gradient(var(--state) calc(var(--score) * 1%), var(--color-border-strong) 0);
+    }
+    .ring::before {
+        content: "";
+        position: absolute;
+        inset: 0.625rem;
+        z-index: -1;
+        border-radius: 50%;
+        background: var(--color-bg-base);
+    }
+    .ring-number {
+        font-size: var(--text-5xl);
+        line-height: 1;
+        font-weight: var(--font-weight-bold);
+    }
+    .verdict {
+        font-size: var(--text-lg);
+        font-weight: var(--font-weight-semibold);
+        color: var(--state);
+    }
+    .verdict-sm { font-size: var(--text-sm); }
+
+    .sections {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.25rem;
+        margin-top: 2.5rem;
+    }
+    @media (min-width: 1024px) {
+        .sections { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    .section-card { border-top: 3px solid var(--state); }
+    .card-title {
+        padding: 0;
+        font-size: var(--text-xl);
+        line-height: var(--leading-snug);
+        font-weight: var(--font-weight-semibold);
+    }
+    .score {
+        flex-shrink: 0;
+        font-size: var(--text-3xl);
+        line-height: 1;
+        font-weight: var(--font-weight-bold);
+        color: var(--color-text-primary);
+    }
+    .score small {
+        font-size: var(--text-sm);
+        font-weight: var(--font-weight-normal);
+        color: var(--color-text-tertiary);
+    }
+    .findings { margin-top: 1rem; }
+    .finding {
+        display: flex;
+        gap: 0.75rem;
+        padding-block: 0.875rem;
+        border-top: 1px solid var(--color-border-default);
+    }
+    .finding svg {
+        flex-shrink: 0;
+        width: 1.5rem;
+        height: 1.5rem;
+        padding: 0.25rem;
+        border-radius: 50%;
+        color: var(--state);
+        background: color-mix(in srgb, var(--state) 14%, transparent);
+    }
+    .finding > div { min-width: 0; }
+    .status {
+        font-size: var(--text-sm);
+        font-weight: var(--font-weight-semibold);
+        color: var(--state);
+    }
+
+    .bloat {
+        margin-top: 1.25rem;
+        padding: 1.5rem;
+        border: 2px solid transparent;
+        border-radius: var(--radius-3xl);
+        background:
+            linear-gradient(var(--color-bg-elevated), var(--color-bg-elevated)) padding-box,
+            linear-gradient(120deg, var(--color-primary), var(--color-gradient-end)) border-box;
+    }
+    @media (min-width: 768px) {
+        .bloat { padding: 2.25rem; }
+    }
+    .bloat-title {
+        padding: 0;
+        font-size: var(--text-2xl);
+        line-height: var(--leading-tight);
+        font-weight: var(--font-weight-bold);
+    }
+    .stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+        gap: 0.75rem;
+        margin-block: 1.25rem;
+    }
+    .stats > div {
+        display: flex;
+        flex-direction: column-reverse;
+        justify-content: flex-end;
+        padding: 1rem;
+        border-radius: var(--radius-lg);
+        background: color-mix(in srgb, var(--color-primary) 9%, transparent);
+    }
+    .stats dt {
+        font-size: var(--text-sm);
+        color: var(--color-text-tertiary);
+    }
+    .stats dd {
+        font-size: var(--text-4xl);
+        line-height: 1.15;
+        font-weight: var(--font-weight-bold);
+        color: var(--color-text-primary);
+    }
+    .bloat-title + p, .stats[hidden] + p { margin-top: 0.75rem; }
+    .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-top: 1.25rem;
+    }
+    .chip {
+        max-width: 100%;
+        padding: 0.375rem 0.875rem;
+        font-size: var(--text-sm);
+        font-weight: var(--font-weight-normal);
+        border: 1px solid var(--color-border-strong);
+        border-radius: var(--radius-lg);
+    }
+
+    .gate {
+        max-width: 56rem;
+        margin: 1.25rem auto 0;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.5rem;
+    }
+    @media (min-width: 768px) {
+        .gate {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 2.5rem;
+            padding: 2.25rem;
+        }
+        .done { grid-column: 1 / -1; }
+    }
+    .done { text-align: center; padding: 0.75rem; }
+    .gate-title {
+        padding: 0;
+        font-size: var(--text-2xl);
+        line-height: var(--leading-tight);
+        font-weight: var(--font-weight-bold);
+    }
+    .gate-list {
+        list-style: disc;
+        padding-left: 1.25rem;
+        margin-top: 0.5rem;
+        font-size: var(--text-base);
+        line-height: 1.9;
+    }
+    .gate label {
+        display: block;
+        margin-bottom: 0.375rem;
+        font-size: var(--text-base);
+        font-weight: var(--font-weight-medium);
+        color: var(--color-text-primary);
+    }
+    .gate input {
+        margin-bottom: 1rem;
+        background: var(--color-bg-base);
+    }
+    .gate .error:not(:empty) { margin: 0 0 1rem; }
+    .trap {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+</style>

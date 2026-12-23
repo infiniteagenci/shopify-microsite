@@ -6,8 +6,8 @@ compatibility_date = "2024-01-01"
 # Build configuration for static Astro site
 pages_build_output_dir = "dist"
 
-[env.production]
-name = "shopify-site"
-
-[env.preview]
-name = "shopify-site-preview"
+# The API Worker in worker/. Deploy it before the Pages project.
+# With no [env.*] blocks, this applies to local, preview and production alike.
+[[services]]
+binding = "API"
+service = "shopify-audits-api"

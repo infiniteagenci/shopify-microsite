@@ -1,0 +1,139 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Container from "../components/shared/Container.astro";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+import FAQSchema from "../components/schema/FAQSchema.astro";
+import AuditTool from "../components/sections/AuditTool.astro";
+
+const seoDescription =
+    "Free Shopify store audit: a plain-English check of your marketing, SEO and AI search visibility, speed and app bloat, with a full PDF report by email.";
+
+const areas = [
+    {
+        title: "Marketing",
+        text: "Whether your pages give visitors clear reasons to buy and easy ways to stay in touch.",
+    },
+    {
+        title: "SEO and AI search",
+        text: "Whether Google and AI tools such as ChatGPT can read and understand your store: titles, descriptions, product data and crawl settings.",
+    },
+    {
+        title: "Technical",
+        text: "Speed, page weight, mobile setup and the scripts your apps add to each page.",
+    },
+];
+
+const steps = [
+    { title: "Enter your address", text: "Type your store's domain. There is nothing to install and no login." },
+    { title: "Read your quick results", text: "Usually in under a minute, you see a score for each area and the apps we spotted." },
+    { title: "Get the full PDF", text: "Add your name and email and we'll send every finding, the app-by-app breakdown and an action plan." },
+];
+
+// Rendered below and in the FAQ structured data, so the two cannot drift
+const faqs = [
+    {
+        question: "Is the audit free?",
+        answer: "Yes. Both the quick results and the full PDF report are free.",
+    },
+    {
+        question: "Do you need access to my Shopify admin?",
+        answer: "No. We only look at public pages, the same ones any visitor can see.",
+    },
+    {
+        question: "How long does it take?",
+        answer: "The quick results usually take 10 to 40 seconds. The full report should reach your inbox within a few minutes of asking for it.",
+    },
+    {
+        question: "What happens with my email?",
+        answer: "We save your name, email and store address with your report, email the report to you, and may follow up about it.",
+    },
+    {
+        question: "How thorough is it?",
+        answer: "It is one automated test of your public homepage and one product page. It is a good starting point, not a replacement for a person going through your whole store.",
+    },
+];
+---
+
+<Layout title="Free Shopify Store Audit" description={seoDescription}>
+    <FAQSchema faqs={faqs} />
+    <Breadcrumbs currentPage="Free Shopify Audit" />
+
+    <main class="flex flex-col overflow-hidden">
+        <AuditTool />
+
+        <section class="section-padding-y" aria-labelledby="checks-heading">
+            <Container className="!max-w-6xl">
+                <h2 id="checks-heading" class="text-section-title text-heading-1 text-center mb-10">What we check</h2>
+                <ul class="grid md:grid-cols-3 gap-5">
+                    {areas.map((area) => (
+                        <li class="box">
+                            <h3 class="sub text-heading-1">{area.title}</h3>
+                            <p class="text-base text-heading-3 mt-2">{area.text}</p>
+                        </li>
+                    ))}
+                </ul>
+            </Container>
+        </section>
+
+        <section class="section-padding-y gradient-subtle-orange" aria-labelledby="bloat-why-heading">
+            <Container className="!max-w-3xl">
+                <h2 id="bloat-why-heading" class="text-section-title text-heading-1 mb-6">Why app bloat matters</h2>
+                <div class="space-y-4 text-lg text-heading-3">
+                    <p>
+                        Many Shopify apps add their own code to your pages. Your customers' phones have to
+                        download and run all of it, which can make the store slower to load and slower to
+                        respond to a tap.
+                    </p>
+                    <p>
+                        It often creeps up through small jobs: one app for FAQs, another for trust badges,
+                        another for size charts. These can often be combined into a single Shopify app or a
+                        custom build, or handled by your theme.
+                    </p>
+                    <p>
+                        Removing an app doesn't always remove the code it added to your theme, so it is worth
+                        checking after you tidy up.
+                    </p>
+                </div>
+            </Container>
+        </section>
+
+        <section class="section-padding-y" aria-labelledby="how-heading">
+            <Container className="!max-w-6xl">
+                <h2 id="how-heading" class="text-section-title text-heading-1 text-center mb-10">How it works</h2>
+                <ol class="grid md:grid-cols-3 gap-8">
+                    {steps.map((step, index) => (
+                        <li class="border-t border-box-border pt-5">
+                            <span class="text-4xl font-bold text-gradient-brand" aria-hidden="true">{index + 1}</span>
+                            <h3 class="sub text-heading-1 mt-2">{step.title}</h3>
+                            <p class="text-base text-heading-3 mt-2">{step.text}</p>
+                        </li>
+                    ))}
+                </ol>
+            </Container>
+        </section>
+
+        <section class="section-padding-y" aria-labelledby="faq-heading">
+            <Container className="!max-w-3xl">
+                <h2 id="faq-heading" class="text-section-title text-heading-1 text-center mb-10">Questions</h2>
+                <div class="space-y-3">
+                    {faqs.map((faq) => (
+                        <details class="box !py-4">
+                            <summary class="cursor-pointer text-lg font-medium text-heading-1">{faq.question}</summary>
+                            <p class="text-base text-heading-3 mt-3">{faq.answer}</p>
+                        </details>
+                    ))}
+                </div>
+            </Container>
+        </section>
+    </main>
+</Layout>
+
+<style>
+    /* The global h3 rule sets its own size and top padding */
+    .sub {
+        padding: 0;
+        font-size: var(--text-xl);
+        line-height: var(--leading-snug);
+        font-weight: var(--font-weight-semibold);
+    }
+</style>

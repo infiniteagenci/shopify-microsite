@@ -1,0 +1,94 @@
+---
+// The one contact form for the whole site. Submits to the Worker at /api/contact.
+const field =
+    "mt-2 block w-full rounded-xl border border-box-border bg-body px-4 py-3 text-base font-normal text-heading-1 focus:border-primary";
+const label = "block text-base font-medium text-heading-1";
+---
+
+<div data-contact class="box text-left">
+    <form data-contact-form method="post" action="/api/contact" class="space-y-5">
+        <p data-contact-topic-line class="text-base text-heading-3 break-words" hidden>
+            You're asking about: <strong data-contact-topic class="font-medium text-heading-1"></strong>
+        </p>
+        <input type="hidden" name="topic" />
+
+        <label class={label}>
+            Your name
+            <input type="text" name="name" autocomplete="name" maxlength="80" required class={field} />
+        </label>
+
+        <label class={label}>
+            Email address
+            <input type="email" name="email" autocomplete="email" maxlength="254" required class={field} />
+        </label>
+
+        <label class={label}>
+            Your Shopify store <span class="font-light text-heading-3">(optional)</span>
+            <input type="text" name="store" autocomplete="url" inputmode="url" autocapitalize="off" maxlength="200" placeholder="yourshop.com" class={field} />
+        </label>
+
+        <label class={label}>
+            How can we help?
+            <textarea name="message" rows="5" maxlength="4000" required class={field}></textarea>
+        </label>
+
+        {/* Honeypot: people never see it, bots tend to fill it in */}
+        <div class="absolute -left-[9999px]" aria-hidden="true">
+            <label>Website <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+        </div>
+
+        <p data-contact-error role="alert" class="text-base font-medium text-heading-1 empty:hidden rounded-xl border border-red-500 px-4 py-3"></p>
+
+        <button type="submit" class="btn-primary glow-button inline-flex w-full sm:w-auto justify-center items-center px-8 py-4 text-black disabled:opacity-60 disabled:cursor-wait">
+            Send message →
+        </button>
+
+        <p class="text-sm text-heading-3">We only use your details to reply to your enquiry.</p>
+        <noscript><p class="text-base text-heading-1">Please turn on JavaScript to send this form.</p></noscript>
+    </form>
+
+    <div data-contact-success tabindex="-1" hidden>
+        <h2 class="text-2xl font-bold text-heading-1 mb-3">Thanks, your message is on its way</h2>
+        <p class="text-base text-heading-3">We'll reply to the email address you gave us.</p>
+    </div>
+</div>
+
+<script>
+    import { postJson } from "../../utils/api";
+
+    const root = document.querySelector<HTMLElement>("[data-contact]");
+    if (root) {
+        const form = root.querySelector<HTMLFormElement>("[data-contact-form]")!;
+        const button = form.querySelector<HTMLButtonElement>("button")!;
+        const error = form.querySelector<HTMLElement>("[data-contact-error]")!;
+        const success = root.querySelector<HTMLElement>("[data-contact-success]")!;
+
+        // The page is static, so the topic comes from the address in the browser
+        const topic = (new URLSearchParams(location.search).get("topic") ?? "").trim().slice(0, 60);
+        if (topic) {
+            form.querySelector<HTMLInputElement>('[name="topic"]')!.value = topic;
+            form.querySelector("[data-contact-topic]")!.textContent = topic;
+            form.querySelector<HTMLElement>("[data-contact-topic-line]")!.hidden = false;
+        }
+
+        form.addEventListener("submit", async (event) => {
+            event.preventDefault();
+            const label = button.textContent;
+            button.disabled = true;
+            button.textContent = "Sending…";
+            error.textContent = "";
+            try {
+                await postJson("/api/contact", Object.fromEntries(new FormData(form)));
+                form.hidden = true;
+                success.hidden = false;
+                success.focus();
+                (window as { gtag_report_conversion?: () => void }).gtag_report_conversion?.();
+            } catch (problem) {
+                error.textContent = (problem as Error).message;
+            } finally {
+                button.disabled = false;
+                button.textContent = label;
+            }
+        });
+    }
+</script>

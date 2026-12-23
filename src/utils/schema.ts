@@ -26,6 +26,6 @@ export const organization = {
   contactPoint: {
     "@type": "ContactPoint",
     contactType: "sales",
-    url: "https://forms.gle/f4VL7etjU2psfh8o9",
+    url: absoluteUrl("/contact/"),
   },
 };

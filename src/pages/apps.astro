@@ -101,9 +101,7 @@ const seoDescription = "Shopify apps London: Vision-Tag (AI alt text), Answer Ra
               <!-- CTA Buttons -->
               <div class="flex flex-wrap gap-4">
                 <a
-                  href={app.ctaUrl ?? "https://forms.gle/f4VL7etjU2psfh8o9"}
-                  target={app.ctaUrl ? undefined : "_blank"}
-                  rel={app.ctaUrl ? undefined : "noopener noreferrer"}
+                  href={app.ctaUrl ?? `/contact/?topic=${encodeURIComponent(app.name)}`}
                   class="btn-primary inline-flex justify-center items-center px-6 py-3 text-black"
                 >
                   {app.ctaLabel ?? "Request Demo"}
@@ -184,17 +182,13 @@ const seoDescription = "Shopify apps London: Vision-Tag (AI alt text), Answer Ra
           </Paragraph>
           <div class="flex flex-wrap justify-center gap-4">
             <a
-              href="https://forms.gle/f4VL7etjU2psfh8o9"
-              target="_blank"
-              rel="noopener noreferrer"
+              href="/contact/?topic=Custom%20Shopify%20app"
               class="btn-primary glow-button inline-flex justify-center items-center px-8 py-4 text-black"
             >
               Request Custom App
             </a>
             <a
-              href="https://forms.gle/f4VL7etjU2psfh8o9"
-              target="_blank"
-              rel="noopener noreferrer"
+              href="/contact/?topic=Shopify%20apps"
               class="btn-secondary inline-flex justify-center items-center px-8 py-4"
             >
               Contact Sales

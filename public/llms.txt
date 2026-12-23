@@ -8,6 +8,7 @@ Also written as "Infinite Agency". Based in London, working with UK and internat
 
 - [Overview](https://shopify.infiniteagenci.com/md/index.md): who we are and what we do
 - [Shopify services](https://shopify.infiniteagenci.com/md/services.md): audits, custom themes, app development, social media marketing, performance-based growth, AI SEO
+- [Free Shopify audit: instant store check plus an emailed PDF report](https://shopify.infiniteagenci.com/audits/)
 - [Store audit](https://shopify.infiniteagenci.com/md/audit.md): what the Shopify store audit covers, price and FAQ
 - [AI SEO for Shopify](https://shopify.infiniteagenci.com/ai-seo/): how we optimise stores for AI search, with FAQ
 
@@ -30,4 +31,4 @@ Also written as "Infinite Agency". Based in London, working with UK and internat
 ## Optional
 
 - [About](https://shopify.infiniteagenci.com/about/)
-- [Contact form](https://forms.gle/f4VL7etjU2psfh8o9)
+- [Contact form](https://shopify.infiniteagenci.com/contact/)

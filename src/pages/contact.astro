@@ -1,0 +1,30 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Container from '../components/shared/Container.astro';
+import Paragraph from '../components/shared/Paragraph.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import ContactForm from '../components/shared/ContactForm.astro';
+
+const seoDescription = "Contact Infinite.agency about your Shopify store: themes, apps, audits and AI SEO. Send us a message and our London team will reply by email.";
+---
+
+<Layout title="Contact Us" description={seoDescription}>
+  <Breadcrumbs currentPage="Contact" />
+  <main class="flex flex-col overflow-hidden">
+    <section class="relative hero-padding-top hero-padding-bottom">
+      <Container>
+        <div class="max-w-2xl mx-auto">
+          <div class="text-center mb-10">
+            <h1 class="text-hero font-bold text-heading-1 mb-6">
+              Get in <span class="text-gradient-brand">touch</span>
+            </h1>
+            <Paragraph className="text-lg">
+              Tell us about your shop and what you need help with. Our London team will reply by email.
+            </Paragraph>
+          </div>
+          <ContactForm />
+        </div>
+      </Container>
+    </section>
+  </main>
+</Layout>
