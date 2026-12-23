@@ -1,11 +1,11 @@
 ---
-import "../../styles/global.css"
 import Layout from '../../layouts/Layout.astro';
 import Container from '../../components/shared/Container.astro';
 import Paragraph from '../../components/shared/Paragraph.astro';
 import Button from '../../components/shared/Button.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import ArticleSchema from '../../components/schema/ArticleSchema.astro';
+import { responsiveImage, socialImage } from '../../utils/unsplash.ts';
 import { getCollection, getEntry } from 'astro:content';
 
 export async function getStaticPaths() {
@@ -44,57 +44,31 @@ const tocItems = headings
   }));
 
 // Article schema data
+const shareImage = socialImage(post.data.image);
 const articleUrl = new URL(Astro.url.pathname, Astro.site);
 
 ---
 
-<Layout title={post.data.title} description={seoDescription} type="article">
-  <!-- Article Schema -->
+<Layout title={post.data.title} description={seoDescription} type="article" image={shareImage} published={post.data.date} modified={post.data.updated}>
   <ArticleSchema
     headline={post.data.title}
-    image={post.data.image}
+    image={shareImage}
     datePublished={post.data.date}
-    dateModified={post.data.date}
-    author={{
-      name: "Infinite.agency Team",
-      url: "https://infinite.agency"
-    }}
-    publisher={{
-      name: "Infinite.agency",
-      logo: "https://infinite.agency/logo.png"
-    }}
-    url={articleUrl.href}
-    description={post.data.description}
-    category={post.data.category}
-  />
-
-  <main class="flex flex-col gap-y-12 overflow-hidden">
-    <Breadcrumbs />
-
-    <!-- Hero Section with Image -->
-    headline={post.data.title}
-    image={post.data.image}
-    datePublished={post.data.date}
-    dateModified={post.data.date}
-    author={{
-      name: "Infinite.agency Team",
-      url: "https://infinite.agency"
-    }}
-    publisher={{
-      name: "Infinite.agency",
-      logo: "https://infinite.agency/logo.png"
-    }}
+    dateModified={post.data.updated}
+    section={post.data.category}
     description={seoDescription}
-    url={articleUrl}
+    url={articleUrl.href}
   />
+  <Breadcrumbs currentPage={post.data.title} />
 
-  <main class="flex flex-col gap-y-12 overflow-hidden">
+  <main class="flex flex-col gap-y-12 overflow-hidden pt-24">
     <!-- Hero Section with Image -->
-    <section class="relative pt-16 lg:pt-20 pb-12">
+    <section class="relative pt-10 lg:pt-14 pb-12">
       <div class="absolute inset-0">
         <img
-          src={post.data.image}
-          alt={post.data.title}
+          {...responsiveImage(post.data.image, [640, 960, 1280, 1920], "100vw")}
+          alt=""
+          fetchpriority="high"
           class="w-full h-full object-cover"
         />
         <div class="absolute inset-0 bg-gradient-to-b from-black/70 via-black/50 to-black/80"></div>
@@ -103,7 +77,7 @@ const articleUrl = new URL(Astro.url.pathname, Astro.site);
       <Container className="relative z-10">
         <!-- Back to Blog Link -->
         <div class="flex justify-center mb-6">
-          <a href="/blog" class="inline-flex items-center gap-2 px-4 py-2 bg-white/10 backdrop-blur-sm text-white rounded-full text-sm font-medium hover:bg-white/20 transition-all">
+          <a href="/blog/" class="inline-flex items-center gap-2 px-4 py-2 bg-white/10 backdrop-blur-sm text-white rounded-full text-sm font-medium hover:bg-white/20 transition-all">
             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-4 h-4">
               <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
             </svg>
@@ -143,15 +117,17 @@ const articleUrl = new URL(Astro.url.pathname, Astro.site);
           </div>
           <div class="flex-1 text-center sm:text-left">
             <div class="flex flex-col sm:flex-row sm:items-center gap-2 mb-2">
-              <a href="/about" class="text-lg font-semibold text-heading-1 hover:text-primary transition-colors">
+              <a href="/about/" class="text-lg font-semibold text-heading-1 hover:text-primary transition-colors">
                 Infinite.agency Team
               </a>
               <span class="text-heading-3 hidden sm:inline">•</span>
               <span class="text-sm text-heading-3">Shopify Experts & Growth Specialists</span>
             </div>
-            <p class="text-sm text-heading-3 mb-1">
-              Last Updated: {new Date(post.data.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}
-            </p>
+            {post.data.updated && (
+              <p class="text-sm text-heading-3 mb-1">
+                Last updated: <time datetime={post.data.updated}>{new Date(post.data.updated).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</time>
+              </p>
+            )}
             <p class="text-sm text-heading-2">
               London-based Shopify agency with 25+ years of ecommerce experience. We help brands scale through custom development, AI-optimized SEO, and performance-based marketing.
             </p>
@@ -167,7 +143,7 @@ const articleUrl = new URL(Astro.url.pathname, Astro.site);
               </svg>
               Table of Contents
             </h2>
-            <nav class="space-y-2">
+            <nav class="space-y-2" aria-label="Table of contents">
               {tocItems.map(item => (
                 <a
                   href={`#${item.id}`}
@@ -183,7 +159,7 @@ const articleUrl = new URL(Astro.url.pathname, Astro.site);
         )}
 
         <article class="max-w-none">
-          <div class="bg-box-bg rounded-2xl p-8 md:p-10 shadow-lg border border-box-border blog-content">
+          <div class="bg-box-bg rounded-2xl p-5 sm:p-8 md:p-10 shadow-lg border border-box-border blog-content">
             <Content />
           </div>
         </article>
@@ -191,11 +167,11 @@ const articleUrl = new URL(Astro.url.pathname, Astro.site);
     </section>
 
     <!-- Prev/Next Navigation -->
-    <section class="py-8">
+    <nav class="py-8" aria-label="More articles">
       <Container className="max-w-6xl mx-auto">
         <div class="grid sm:grid-cols-2 gap-6">
           {prevPost ? (
-            <a href={`/blog/${prevPost.slug}`} class="group flex items-center gap-4 p-5 rounded-2xl bg-box-bg border border-box-border hover:border-primary/50 transition-all hover:shadow-lg">
+            <a href={`/blog/${prevPost.slug}/`} class="group flex items-center gap-4 p-5 rounded-2xl bg-box-bg border border-box-border hover:border-primary/50 transition-all hover:shadow-lg">
               <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary group-hover:scale-110 transition-transform shrink-0">
                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-5 h-5">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
@@ -203,16 +179,16 @@ const articleUrl = new URL(Astro.url.pathname, Astro.site);
               </div>
               <div>
                 <p class="text-xs text-heading-3 mb-1">Previous Article</p>
-                <h3 class="font-semibold text-heading-1 group-hover:text-primary transition-colors line-clamp-1">
+                <p class="font-semibold text-heading-1 group-hover:text-primary transition-colors line-clamp-1">
                   {prevPost.data.title}
-                </h3>
+                </p>
               </div>
             </a>
           ) : (
             <div></div>
           )}
           {nextPost ? (
-            <a href={`/blog/${nextPost.slug}`} class="group flex items-center gap-4 p-5 rounded-2xl bg-box-bg border border-box-border hover:border-primary/50 transition-all hover:shadow-lg sm:flex-row-reverse">
+            <a href={`/blog/${nextPost.slug}/`} class="group flex items-center gap-4 p-5 rounded-2xl bg-box-bg border border-box-border hover:border-primary/50 transition-all hover:shadow-lg sm:flex-row-reverse">
               <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary group-hover:scale-110 transition-transform shrink-0">
                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-5 h-5">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
@@ -220,9 +196,9 @@ const articleUrl = new URL(Astro.url.pathname, Astro.site);
               </div>
               <div class="text-right sm:text-left">
                 <p class="text-xs text-heading-3 mb-1">Next Article</p>
-                <h3 class="font-semibold text-heading-1 group-hover:text-primary transition-colors line-clamp-1">
+                <p class="font-semibold text-heading-1 group-hover:text-primary transition-colors line-clamp-1">
                   {nextPost.data.title}
-                </h3>
+                </p>
               </div>
             </a>
           ) : (
@@ -230,7 +206,7 @@ const articleUrl = new URL(Astro.url.pathname, Astro.site);
           )}
         </div>
       </Container>
-    </section>
+    </nav>
 
 
 
@@ -244,10 +220,10 @@ const articleUrl = new URL(Astro.url.pathname, Astro.site);
           <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {relatedPosts.map((relatedPost) => (
               <article class="group flex flex-col h-full rounded-2xl bg-box-bg border border-box-border overflow-hidden hover:border-primary/50 transition-all hover:shadow-xl">
-                <a href={`/blog/${relatedPost.slug}`} class="block">
+                <a href={`/blog/${relatedPost.slug}/`} class="block">
                   <div class="relative aspect-video overflow-hidden">
                     <img
-                      src={relatedPost.data.image}
+                      {...responsiveImage(relatedPost.data.image, [400, 640, 800], "(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw")}
                       alt={relatedPost.data.title}
                       class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
                       loading="lazy"
@@ -292,9 +268,9 @@ const articleUrl = new URL(Astro.url.pathname, Astro.site);
   </main>
 </Layout>
 
-<style>
+<style is:global>
   .blog-content {
-    color: rgb(var(--heading-2));
+    color: var(--color-text-secondary);
     line-height: 1.7;
     font-size: 1.125rem;
   }
@@ -305,7 +281,7 @@ const articleUrl = new URL(Astro.url.pathname, Astro.site);
   .blog-content h4,
   .blog-content h5,
   .blog-content h6 {
-    color: rgb(var(--heading-1));
+    color: var(--color-text-primary);
     font-weight: 600;
     margin-top: 2em;
     margin-bottom: 0.75em;
@@ -346,19 +322,19 @@ const articleUrl = new URL(Astro.url.pathname, Astro.site);
 
   .blog-content strong,
   .blog-content b {
-    color: rgb(var(--heading-1));
+    color: var(--color-text-primary);
     font-weight: 600;
   }
 
   .blog-content a {
-    color: rgb(230, 75, 0);
+    color: var(--color-link);
     text-decoration: underline;
     text-underline-offset: 2px;
     transition: color 0.2s ease;
   }
 
   .blog-content a:hover {
-    color: rgb(255, 75, 0);
+    text-decoration-thickness: 2px;
   }
 
   .blog-content blockquote {
@@ -374,15 +350,51 @@ const articleUrl = new URL(Astro.url.pathname, Astro.site);
 
   .blog-content code {
     background: rgba(230, 75, 0, 0.1);
-    color: rgb(230, 75, 0);
-    padding: 0.25em 0.5em;
+    color: var(--color-link);
+    padding: 0.125em 0.375em;
     border-radius: 0.25rem;
     font-size: 0.9em;
     font-family: 'Courier New', monospace;
   }
 
+  .blog-content ul {
+    list-style: disc;
+  }
+
+  .blog-content ol {
+    list-style: decimal;
+  }
+
+  .blog-content pre {
+    margin-bottom: 1.5em;
+    padding: 1rem;
+    border-radius: 0.75rem;
+    font-size: 0.875rem;
+    overflow-x: auto;
+  }
+
+  .blog-content pre code {
+    background: none;
+    color: inherit;
+    padding: 0;
+    font-size: inherit;
+  }
+
+  .blog-content table {
+    display: block;
+    overflow-x: auto;
+    margin-bottom: 1.5em;
+  }
+
+  .blog-content th,
+  .blog-content td {
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--color-border-default);
+    text-align: left;
+  }
+
   .blog-content em {
-    color: rgb(var(--heading-3));
+    color: var(--color-text-tertiary);
   }
 
   .line-clamp-2 {

@@ -1,4 +1,6 @@
 ---
+import { Image } from "astro:assets";
+import glowScreenshot from "../../assets/glow/glow.png";
 import Layout from "../../layouts/Layout.astro";
 import Container from "../../components/shared/Container.astro";
 import Paragraph from "../../components/shared/Paragraph.astro";
@@ -36,7 +38,7 @@ const faqs = [
             <div class="absolute inset-0 bg-gradient-to-br from-rose-500/5 via-transparent to-amber-500/5"></div>
             <Container className="relative z-10">
                 <div class="max-w-4xl mx-auto text-center">
-                    <span class="inline-block px-4 py-2 rounded-full bg-rose-100 text-rose-600 text-sm font-semibold mb-6">
+                    <span class="inline-block px-4 py-2 rounded-full bg-rose-100 text-rose-700 text-sm font-semibold mb-6">
                         Niche Shopify Themes
                     </span>
                     <h1 class="text-4xl/tight sm:text-5xl/tight md:text-6xl/tight font-bold text-heading-1 mb-6">
@@ -65,14 +67,14 @@ const faqs = [
                 </div>
 
                 <div class="box card-hover">
-                    <a href="/themes/glow" class="block">
+                    <a href="/themes/glow/" class="block">
                         <div class="flex flex-col md:flex-row md:items-center gap-6">
                             <div class="w-full md:w-48 h-32 shrink-0 rounded-xl overflow-hidden border border-box-border">
-                                <img
-                                    src="/images/glow/glow.png"
+                                <Image
+                                    src={glowScreenshot}
                                     alt="Glow Shopify theme — peptide skincare demo homepage"
-                                    width="779"
-                                    height="989"
+                                    widths={[200, 400, 800]}
+                                    sizes="(min-width: 768px) 192px, 100vw"
                                     loading="lazy"
                                     class="w-full h-full object-cover object-top"
                                 />
@@ -82,7 +84,7 @@ const faqs = [
                                     <h3 class="text-2xl font-bold text-heading-1">
                                         Glow
                                     </h3>
-                                    <span class="px-3 py-1 rounded-full bg-rose-100 text-rose-600 text-xs font-semibold">
+                                    <span class="px-3 py-1 rounded-full bg-rose-100 text-rose-700 text-xs font-semibold">
                                         Beauty & Skincare
                                     </span>
                                 </div>

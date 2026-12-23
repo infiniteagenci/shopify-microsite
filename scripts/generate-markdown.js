@@ -1,6 +1,5 @@
 /**
  * Script to generate markdown versions of all pages for LLM indexing
- * and update sitemap to include markdown URLs
  */
 
 import fs from "fs";
@@ -9,7 +8,7 @@ import { glob } from "glob";
 
 const BUILD_DIR = "./dist";
 const MARKDOWN_DIR = "./dist/md";
-const SITEMAP_FILE = "./dist/sitemap.xml";
+const SITE_URL = "https://shopify.infiniteagenci.com";
 
 const pages = [
   {
@@ -69,7 +68,7 @@ Multi-Vendor Marketplace for Shopify. Transform your Shopify store into a cooper
 
 ## Contact Us
 
-Get a consultation from our London team. Visit https://infinite.agency to get started.`,
+Get a consultation from our London team. Visit https://shopify.infiniteagenci.com to get started.`,
   },
   {
     path: "/services",
@@ -138,7 +137,7 @@ Get your products discovered on ChatGPT, Copilot, Gemini, and Perplexity.
 
 ## Contact Us
 
-Get a consultation from our London team. Visit https://infinite.agency to get started.`,
+Get a consultation from our London team. Visit https://shopify.infiniteagenci.com to get started.`,
   },
   {
     path: "/apps",
@@ -214,7 +213,7 @@ Perfect for producer co-ops, artisan collectives, and boutique vendor groups.
 
 ## Contact Us
 
-Need a custom Shopify app? Our London development team can build custom solutions. Visit https://infinite.agency.`,
+Need a custom Shopify app? Our London development team can build custom solutions. Visit https://shopify.infiniteagenci.com.`,
   },
   {
     path: "/themes",
@@ -248,7 +247,7 @@ Yes. Because we build the themes ourselves, we can tailor any of them end-to-end
 
 ## Contact Us
 
-Want Glow on your store, or a bespoke theme built from scratch? Visit https://infinite.agency to get started.`,
+Want Glow on your store, or a bespoke theme built from scratch? Visit https://shopify.infiniteagenci.com to get started.`,
   },
   {
     path: "/themes/glow/documentation",
@@ -342,7 +341,7 @@ Theme settings > Premium theme > Free shipping threshold.
 
 ## Contact Us
 
-Want Glow set up and tuned for you? Visit https://infinite.agency to get started.`,
+Want Glow set up and tuned for you? Visit https://shopify.infiniteagenci.com to get started.`,
   },
   {
     path: "/themes/glow",
@@ -425,7 +424,7 @@ Yes. Glow was built by our team, so we can tailor it end-to-end or build a fully
 
 ## Contact Us
 
-Want Glow on your store? Visit https://infinite.agency to get started.`,
+Want Glow on your store? Visit https://shopify.infiniteagenci.com to get started.`,
   },
   {
     path: "/audit",
@@ -436,7 +435,7 @@ Want Glow on your store? Visit https://infinite.agency to get started.`,
 
 Unlock your Shopify store's full potential with a detailed growth and technical audit.
 
-**Limited Time Offer - 90% Off**
+**Limited Time Offer**
 No obligation. Detailed report delivered within 5 business days.
 
 ## What's Included in Your Audit
@@ -485,7 +484,7 @@ No obligation. Detailed report delivered within 5 business days.
 
 ## Pricing
 
-**Complete Store Audit: $20** (one-time, limited time offer)
+**Complete Store Audit: $25** (one-time, limited time offer)
 
 **Includes:**
 - Full technical & growth audit
@@ -509,7 +508,7 @@ The report includes clear, actionable steps you can follow.
 
 ## Contact Us
 
-Ready to unlock your store's potential? Join 100+ merchants who have transformed their stores. Book your audit at https://infinite.agency.`,
+Ready to unlock your store's potential? Join 100+ merchants who have transformed their stores. Book your audit at https://shopify.infiniteagenci.com/audit/`,
   },
 ];
 
@@ -540,7 +539,7 @@ description: "${page.description}"
 ${page.content}
 
 ---
-*Source: https://infinite.agency${page.path}*
+*Source: ${SITE_URL}${page.path.replace(/\/?$/, "/")}*
 `;
 
     fs.writeFileSync(mdPath, mdContent);
@@ -559,29 +558,9 @@ ${page.content}
 
     let content = fs.readFileSync(file, "utf-8");
 
-    // Convert frontmatter from YAML to proper format
-    content = content.replace(/^---\n([\s\S]*?)\n---/, (match, frontmatter) => {
-      const lines = frontmatter.split("\n").filter((l) => l.trim());
-      let newFrontmatter = "---\n";
-      for (const line of lines) {
-        if (line.includes(":")) {
-          const [key, ...valueParts] = line.split(":");
-          const value = valueParts.join(":").trim();
-          if (value) {
-            newFrontmatter += `${key.trim()}: "${value}"\n`;
-          } else {
-            newFrontmatter += `${key.trim()}:\n`;
-          }
-        } else {
-          newFrontmatter += `${line}\n`;
-        }
-      }
-      newFrontmatter += "---\n";
-      return newFrontmatter;
-    });
-
-    // Remove any HTML tags
-    content = content.replace(/<[^>]*>/g, "");
+    // Posts are plain markdown: copy as is so HTML in code samples survives
+    const slug = path.basename(file, ".mdx");
+    content += `\n---\n*Source: ${SITE_URL}/blog/${slug}/*\n`;
 
     fs.writeFileSync(destPath, content);
     console.log(`Generated: ${destPath}`);
@@ -610,13 +589,13 @@ ${page.content}
     const catMatch = content.match(/category:\s*["']?([^"\n]+)/);
     const category = catMatch ? catMatch[1] : "";
 
-    blogIndex += `### [${title}](blog/${filename})\n`;
+    blogIndex += `### [${title}](${filename})\n`;
     if (category) blogIndex += `- **Category:** ${category}\n`;
     if (date) blogIndex += `- **Date:** ${date}\n`;
     if (description) blogIndex += `- ${description}\n\n`;
   }
 
-  blogIndex += `\n---\n*Source: https://infinite.agency/blog*\n`;
+  blogIndex += `\n---\n*Source: ${SITE_URL}/blog/*\n`;
 
   fs.writeFileSync(path.join(MARKDOWN_DIR, "blog", "index.md"), blogIndex);
   console.log("Generated: blog/index.md");
@@ -624,53 +603,8 @@ ${page.content}
   console.log("\nMarkdown files generated successfully!");
 }
 
-async function updateSitemap() {
-  console.log("\nUpdating sitemap with markdown URLs...");
-
-  if (!fs.existsSync(SITEMAP_FILE)) {
-    console.log("Sitemap not found, skipping update");
-    return;
-  }
-
-  let sitemap = fs.readFileSync(SITEMAP_FILE, "utf-8");
-
-  // Add markdown URLs to sitemap
-  const baseUrl = "https://shopify.infiniteagenci.com";
-  const mdUrls = [
-    "/md/",
-    "/md/index.md",
-    "/md/services.md",
-    "/md/apps.md",
-    "/md/audit.md",
-    "/md/blog/",
-    "/md/blog/index.md",
-  ];
-
-  // Get blog files
-  const blogFiles = glob.sync("src/content/blog/*.mdx");
-  for (const file of blogFiles) {
-    const filename = path.basename(file).replace(".mdx", ".md");
-    mdUrls.push(`/md/blog/${filename}`);
-  }
-
-  // Add URL entries for markdown files
-  for (const url of mdUrls) {
-    const fullUrl = `${baseUrl}${url}`;
-    if (!sitemap.includes(fullUrl)) {
-      const urlEntry = `  <url>\n    <loc>${fullUrl}</loc>\n    <changefreq>weekly</changefreq>\n    <priority>0.8</priority>\n  </url>`;
-
-      // Insert before closing urlset tag
-      sitemap = sitemap.replace("</urlset>", `${urlEntry}\n  </urlset>`);
-    }
-  }
-
-  fs.writeFileSync(SITEMAP_FILE, sitemap);
-  console.log("Sitemap updated with markdown URLs");
-}
-
 async function main() {
   await generateMarkdownFiles();
-  await updateSitemap();
 }
 
 main().catch(console.error);

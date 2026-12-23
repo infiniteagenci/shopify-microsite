@@ -2,6 +2,9 @@
 import Layout from '../layouts/Layout.astro';
 import Container from '../components/shared/Container.astro';
 import Paragraph from '../components/shared/Paragraph.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import FAQSchema from '../components/schema/FAQSchema.astro';
+import { responsiveImage } from '../utils/unsplash.ts';
 import { getCollection } from 'astro:content';
 
 const seoDescription = "AI SEO hub by Infinite.agency - Learn how to optimise your Shopify store for ChatGPT, Perplexity, and AI search engines. Expert guides, services, and strategies.";
@@ -14,9 +17,43 @@ const aiPosts = allPosts.filter(post =>
   post.slug.includes('ai') ||
   post.slug.includes('chatgpt')
 ).sort((a, b) => new Date(b.data.date).valueOf() - new Date(a.data.date).valueOf());
+
+// Rendered below and in the FAQ structured data, so the two cannot drift
+const faqs = [
+  {
+    question: "Why is AI SEO important for my Shopify store?",
+    answer: "AI search engines like ChatGPT and Perplexity are rapidly becoming how people discover products. Unlike traditional search, these AI systems provide direct recommendations rather than just links. If your products aren't optimised for AI discovery, you're missing out on a growing source of qualified traffic and sales. Early adoption gives you a competitive advantage as this channel continues to expand.",
+  },
+  {
+    question: "How do AI search engines differ from Google?",
+    answer: "AI search engines use large language models to understand context, intent, and relationships between products. They rely heavily on structured data (schema markup), entity understanding, and comprehensive product information rather than just keywords and backlinks. AI systems also prioritise different factors like brand authority, product specificity, and how well information can be synthesised into helpful recommendations.",
+  },
+  {
+    question: "What's involved in AI SEO optimisation?",
+    answer: "AI SEO optimisation includes implementing advanced schema markup (Product, Organization, FAQPage), creating entity-focused product descriptions, optimising images with detailed alt text and captions, building topical authority through content, ensuring your brand is established in knowledge graphs, and monitoring AI search performance. It's both a technical and content-driven approach.",
+  },
+  {
+    question: "How long does it take to see results from AI SEO?",
+    answer: "Unlike traditional SEO, AI SEO can show results more quickly because AI systems are constantly learning and updating their knowledge. Initial optimisations may be reflected within weeks as AI systems recrawl your data. However, building sustained visibility and authority is an ongoing process that compounds over time. We typically see measurable improvements in AI search visibility within 2-3 months.",
+  },
+  {
+    question: "Do I need AI SEO if I already have good Google rankings?",
+    answer: "Yes, absolutely. Google rankings and AI search visibility are separate channels. Even if you rank well in traditional search, you may not appear in AI recommendations. AI SEO complements your existing SEO efforts rather than replacing them. As AI assistants become more integrated into shopping experiences, optimising for this channel ensures you're not losing customers who use AI for product discovery.",
+  },
+  {
+    question: "Which AI search engines should I focus on?",
+    answer: "The major players include ChatGPT (OpenAI), Perplexity AI, Claude (Anthropic), and Copilot (Microsoft). Each has slightly different approaches, but the foundational principles of AI SEO—structured data, entity optimisation, and comprehensive product information—apply across all platforms. Our optimisation strategies ensure your store is well-positioned across all major AI search engines.",
+  },
+  {
+    question: "Can you guarantee my products will appear in AI search results?",
+    answer: "No agency can guarantee specific AI search rankings because these systems use proprietary algorithms that constantly evolve. However, we can dramatically improve your chances by implementing proven optimisation strategies. Our clients consistently see significant improvements in AI search visibility. We focus on the factors within your control and provide transparent reporting on your progress.",
+  },
+];
 ---
 
 <Layout title="AI SEO for Shopify - ChatGPT & Perplexity Optimisation" description={seoDescription}>
+  <FAQSchema faqs={faqs} />
+  <Breadcrumbs currentPage="AI SEO" />
   <main class="flex flex-col section-gap-y overflow-hidden">
     <!-- Hero Section -->
     <section class="relative hero-padding-top hero-padding-bottom">
@@ -64,7 +101,7 @@ const aiPosts = allPosts.filter(post =>
         </div>
         <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
           <div class="box card-hover">
-            <div class="w-12 h-12 rounded-xl flex items-center justify-center text-primary mb-4" style="background-color: rgb(var(--color-primary) / 0.1)">
+            <div class="w-12 h-12 rounded-xl flex items-center justify-center text-primary mb-4" style="background-color: color-mix(in srgb, var(--color-primary) 10%, transparent)">
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z" />
               </svg>
@@ -76,7 +113,7 @@ const aiPosts = allPosts.filter(post =>
           </div>
 
           <div class="box card-hover">
-            <div class="w-12 h-12 rounded-xl flex items-center justify-center text-primary mb-4" style="background-color: rgb(var(--color-primary) / 0.1)">
+            <div class="w-12 h-12 rounded-xl flex items-center justify-center text-primary mb-4" style="background-color: color-mix(in srgb, var(--color-primary) 10%, transparent)">
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z" />
               </svg>
@@ -88,7 +125,7 @@ const aiPosts = allPosts.filter(post =>
           </div>
 
           <div class="box card-hover">
-            <div class="w-12 h-12 rounded-xl flex items-center justify-center text-primary mb-4" style="background-color: rgb(var(--color-primary) / 0.1)">
+            <div class="w-12 h-12 rounded-xl flex items-center justify-center text-primary mb-4" style="background-color: color-mix(in srgb, var(--color-primary) 10%, transparent)">
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M20.25 6.375c0 2.278-3.694 4.125-8.25 4.125S3.75 8.653 3.75 6.375m16.5 0c0-2.278-3.694-4.125-8.25-4.125S3.75 4.097 3.75 6.375m16.5 0v11.25c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125V6.375m16.5 0v3.75m-16.5-3.75v3.75m16.5 0v3.75C20.25 16.153 16.556 18 12 18s-8.25-1.847-8.25-4.125v-3.75m16.5 0c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125" />
               </svg>
@@ -100,7 +137,7 @@ const aiPosts = allPosts.filter(post =>
           </div>
 
           <div class="box card-hover">
-            <div class="w-12 h-12 rounded-xl flex items-center justify-center text-primary mb-4" style="background-color: rgb(var(--color-primary) / 0.1)">
+            <div class="w-12 h-12 rounded-xl flex items-center justify-center text-primary mb-4" style="background-color: color-mix(in srgb, var(--color-primary) 10%, transparent)">
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
               </svg>
@@ -112,7 +149,7 @@ const aiPosts = allPosts.filter(post =>
           </div>
 
           <div class="box card-hover">
-            <div class="w-12 h-12 rounded-xl flex items-center justify-center text-primary mb-4" style="background-color: rgb(var(--color-primary) / 0.1)">
+            <div class="w-12 h-12 rounded-xl flex items-center justify-center text-primary mb-4" style="background-color: color-mix(in srgb, var(--color-primary) 10%, transparent)">
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 1.5H8.25A2.25 2.25 0 006 3.75v16.5a2.25 2.25 0 002.25 2.25h7.5A2.25 2.25 0 0018 20.25V3.75a2.25 2.25 0 00-2.25-2.25H13.5m-3 0V3h3V1.5m-3 0h3m-3 18.75h3" />
               </svg>
@@ -124,7 +161,7 @@ const aiPosts = allPosts.filter(post =>
           </div>
 
           <div class="box card-hover">
-            <div class="w-12 h-12 rounded-xl flex items-center justify-center text-primary mb-4" style="background-color: rgb(var(--color-primary) / 0.1)">
+            <div class="w-12 h-12 rounded-xl flex items-center justify-center text-primary mb-4" style="background-color: color-mix(in srgb, var(--color-primary) 10%, transparent)">
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M9 17.25v1.007a3 3 0 01-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0115 18.257V17.25m6-12V15a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 15V5.25m18 0A2.25 2.25 0 0018.75 3H5.25A2.25 2.25 0 003 5.25m18 0V12a2.25 2.25 0 01-2.25 2.25H5.25" />
               </svg>
@@ -137,7 +174,7 @@ const aiPosts = allPosts.filter(post =>
         </div>
         <div class="text-center mt-12">
           <a
-            href="/services#ai-seo-optimisation"
+            href="/services/#ai-optimized-seo"
             class="inline-flex items-center gap-2 text-primary font-semibold hover:gap-3 transition-all"
           >
             Explore Our AI SEO Services
@@ -161,10 +198,10 @@ const aiPosts = allPosts.filter(post =>
         </div>
         <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
           {aiPosts.map((post) => (
-            <a href={`/blog/${post.slug}`} class="group box card-hover flex flex-col h-full">
+            <a href={`/blog/${post.slug}/`} class="group box card-hover flex flex-col h-full">
               <div class="relative aspect-video rounded-xl mb-4 overflow-hidden">
                 <img
-                  src={post.data.image}
+                  {...responsiveImage(post.data.image, [400, 640, 800], "(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw")}
                   alt={post.data.title}
                   class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
                   loading="lazy"
@@ -202,54 +239,12 @@ const aiPosts = allPosts.filter(post =>
           </Paragraph>
         </div>
         <div class="space-y-6">
-          <div class="box">
-            <h3 class="text-lg font-semibold text-heading-1 mb-3">Why is AI SEO important for my Shopify store?</h3>
-            <p class="text-heading-3 leading-relaxed">
-              AI search engines like ChatGPT and Perplexity are rapidly becoming how people discover products. Unlike traditional search, these AI systems provide direct recommendations rather than just links. If your products aren't optimised for AI discovery, you're missing out on a growing source of qualified traffic and sales. Early adoption gives you a competitive advantage as this channel continues to expand.
-            </p>
-          </div>
-
-          <div class="box">
-            <h3 class="text-lg font-semibold text-heading-1 mb-3">How do AI search engines differ from Google?</h3>
-            <p class="text-heading-3 leading-relaxed">
-              AI search engines use large language models to understand context, intent, and relationships between products. They rely heavily on structured data (schema markup), entity understanding, and comprehensive product information rather than just keywords and backlinks. AI systems also prioritise different factors like brand authority, product specificity, and how well information can be synthesised into helpful recommendations.
-            </p>
-          </div>
-
-          <div class="box">
-            <h3 class="text-lg font-semibold text-heading-1 mb-3">What's involved in AI SEO optimisation?</h3>
-            <p class="text-heading-3 leading-relaxed">
-              AI SEO optimisation includes implementing advanced schema markup (Product, Organization, FAQPage), creating entity-focused product descriptions, optimising images with detailed alt text and captions, building topical authority through content, ensuring your brand is established in knowledge graphs, and monitoring AI search performance. It's both a technical and content-driven approach.
-            </p>
-          </div>
-
-          <div class="box">
-            <h3 class="text-lg font-semibold text-heading-1 mb-3">How long does it take to see results from AI SEO?</h3>
-            <p class="text-heading-3 leading-relaxed">
-              Unlike traditional SEO, AI SEO can show results more quickly because AI systems are constantly learning and updating their knowledge. Initial optimisations may be reflected within weeks as AI systems recrawl your data. However, building sustained visibility and authority is an ongoing process that compounds over time. We typically see measurable improvements in AI search visibility within 2-3 months.
-            </p>
-          </div>
-
-          <div class="box">
-            <h3 class="text-lg font-semibold text-heading-1 mb-3">Do I need AI SEO if I already have good Google rankings?</h3>
-            <p class="text-heading-3 leading-relaxed">
-              Yes, absolutely. Google rankings and AI search visibility are separate channels. Even if you rank well in traditional search, you may not appear in AI recommendations. AI SEO complements your existing SEO efforts rather than replacing them. As AI assistants become more integrated into shopping experiences, optimising for this channel ensures you're not losing customers who use AI for product discovery.
-            </p>
-          </div>
-
-          <div class="box">
-            <h3 class="text-lg font-semibold text-heading-1 mb-3">Which AI search engines should I focus on?</h3>
-            <p class="text-heading-3 leading-relaxed">
-              The major players include ChatGPT (OpenAI), Perplexity AI, Claude (Anthropic), and Copilot (Microsoft). Each has slightly different approaches, but the foundational principles of AI SEO—structured data, entity optimisation, and comprehensive product information—apply across all platforms. Our optimisation strategies ensure your store is well-positioned across all major AI search engines.
-            </p>
-          </div>
-
-          <div class="box">
-            <h3 class="text-lg font-semibold text-heading-1 mb-3">Can you guarantee my products will appear in AI search results?</h3>
-            <p class="text-heading-3 leading-relaxed">
-              No agency can guarantee specific AI search rankings because these systems use proprietary algorithms that constantly evolve. However, we can dramatically improve your chances by implementing proven optimisation strategies. Our clients consistently see significant improvements in AI search visibility. We focus on the factors within your control and provide transparent reporting on your progress.
-            </p>
-          </div>
+          {faqs.map((faq) => (
+            <div class="box">
+              <h3 class="text-lg font-semibold text-heading-1 mb-3">{faq.question}</h3>
+              <p class="text-heading-3 leading-relaxed">{faq.answer}</p>
+            </div>
+          ))}
         </div>
       </Container>
     </section>

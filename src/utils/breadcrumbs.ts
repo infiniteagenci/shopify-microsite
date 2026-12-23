@@ -1,3 +1,5 @@
+import { absoluteUrl } from './schema.ts';
+
 /**
  * Generate BreadcrumbList JSON-LD schema
  */
@@ -14,7 +16,7 @@ export function getBreadcrumbSchema(breadcrumbs: BreadcrumbItem[]) {
       '@type': 'ListItem',
       position: index + 1,
       name: crumb.name,
-      item: new URL(crumb.url, 'https://infinite.agency').href,
+      item: absoluteUrl(crumb.url),
     })),
   };
 }

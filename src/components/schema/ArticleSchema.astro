@@ -1,75 +1,37 @@
 ---
 /**
- * ArticleSchema.astro - Article Schema.org structured data
- * Generates Article schema for blog posts with full metadata
+ * Article structured data for blog posts. Written and published by the agency,
+ * so author and publisher are both the Organization declared in Layout.
  */
-
-interface Author {
-  name: string;
-  url?: string;
-}
-
-interface Publisher {
-  name: string;
-  logo?: string;
-}
+import { organizationRef } from "../../utils/schema.ts";
 
 interface Props {
   headline: string;
   image: string;
   datePublished: string;
   dateModified?: string;
-  author: Author | Author[];
-  publisher: Publisher;
+  section?: string;
   description?: string;
-  url?: string;
+  url: string;
 }
 
-const {
-  headline,
-  image,
-  datePublished,
-  dateModified,
-  author,
-  publisher,
-  description,
-  url,
-} = Astro.props;
+const { headline, image, datePublished, dateModified, section, description, url } =
+  Astro.props;
 
 const schema = {
   "@context": "https://schema.org",
-  "@type": "Article",
+  "@type": "BlogPosting",
   headline,
   image,
   datePublished,
   ...(dateModified && { dateModified }),
-  author: Array.isArray(author)
-    ? author.map((a) => ({
-        "@type": "Person",
-        name: a.name,
-        ...(a.url && { url: a.url }),
-      }))
-    : {
-        "@type": "Person",
-        name: author.name,
-        ...(author.url && { url: author.url }),
-      },
-  publisher: {
-    "@type": "Organization",
-    name: publisher.name,
-    ...(publisher.logo && {
-      logo: {
-        "@type": "ImageObject",
-        url: publisher.logo,
-      },
-    }),
-  },
+  ...(section && { articleSection: section }),
   ...(description && { description }),
-  ...(url && { url }),
-  mainEntityOfPage: {
-    "@type": "WebPage",
-    "@id": url,
-  },
+  inLanguage: "en-GB",
+  url,
+  author: organizationRef,
+  publisher: organizationRef,
+  mainEntityOfPage: { "@type": "WebPage", "@id": url },
 };
 ---
 

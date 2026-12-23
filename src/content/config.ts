@@ -7,6 +7,7 @@ const blog = defineCollection({
     description: z.string(),
     category: z.string(),
     date: z.string(),
+    updated: z.string().optional(), // set only when the article is actually revised
     readTime: z.string(),
     image: z.string(),
   }),

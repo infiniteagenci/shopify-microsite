@@ -1,4 +1,5 @@
 ---
+import { absoluteUrl, organizationRef } from '../../utils/schema.ts';
 import Layout from '../../layouts/Layout.astro';
 import Container from '../../components/shared/Container.astro';
 import Paragraph from '../../components/shared/Paragraph.astro';
@@ -126,10 +127,10 @@ const faqs = [
         description="xSquads gives Shopify stores a dedicated AI agent in Slack. Update inventory, check orders, create landing pages, run SEO and AEO audits, and draft customer support replies by chatting with @xSquad."
         applicationCategory="BusinessApplication"
         operatingSystem="Shopify"
-        url={`${Astro.site}apps/xsquads`}
-        image={`${Astro.site}images/og-image.jpg`}
-        author={{ name: "Infinite.agency" }}
-        publisher={{ name: "Infinite.agency" }}
+        url={absoluteUrl("/apps/xsquads/")}
+        image={absoluteUrl("/images/og-image.jpg")}
+        author={organizationRef}
+        publisher={organizationRef}
         featureList={[
             'Inventory & stock updates by chat',
             'Order status & customer order lookup',
@@ -182,7 +183,7 @@ const faqs = [
                 <div class="grid md:grid-cols-3 gap-8">
                     {steps.map((step, index) => (
                         <div class="box p-8 text-center">
-                            <div class="w-12 h-12 mx-auto mb-6 rounded-full flex items-center justify-center text-primary font-bold text-xl" style="background-color: rgb(var(--color-primary) / 0.1)">
+                            <div class="w-12 h-12 mx-auto mb-6 rounded-full flex items-center justify-center text-primary font-bold text-xl" style="background-color: color-mix(in srgb, var(--color-primary) 10%, transparent)">
                                 {index + 1}
                             </div>
                             <h3 class="font-semibold text-heading-1 mb-3">{step.title}</h3>
@@ -205,7 +206,7 @@ const faqs = [
                 <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
                     {capabilities.map((capability) => (
                         <div class="box p-8">
-                            <div class="w-12 h-12 mb-6 rounded-xl flex items-center justify-center text-primary" style="background-color: rgb(var(--color-primary) / 0.1)">
+                            <div class="w-12 h-12 mb-6 rounded-xl flex items-center justify-center text-primary" style="background-color: color-mix(in srgb, var(--color-primary) 10%, transparent)">
                                 <div set:html={capability.icon} />
                             </div>
                             <h3 class="font-semibold text-heading-1 mb-3">{capability.title}</h3>
@@ -217,14 +218,14 @@ const faqs = [
         </section>
 
         <!-- Slack Example -->
-        <section class="relative section-padding-y" style="background-color: rgb(var(--color-primary) / 0.05)">
+        <section class="relative section-padding-y" style="background-color: color-mix(in srgb, var(--color-primary) 5%, transparent)">
             <Container className="max-w-3xl mx-auto">
                 <h2 class="text-section-title font-bold text-heading-1 mb-12 text-center">
                     It Feels Like Messaging a Teammate
                 </h2>
                 <div class="box p-6 md:p-8 space-y-4">
                     <div class="flex gap-4 items-start">
-                        <div class="w-9 h-9 rounded-full flex items-center justify-center text-white text-sm font-bold shrink-0" style="background-color: rgb(var(--color-primary))">Y</div>
+                        <div class="w-9 h-9 rounded-full flex items-center justify-center text-white text-sm font-bold shrink-0" style="background-color: var(--color-primary-solid)">Y</div>
                         <div>
                             <p class="text-sm font-semibold text-heading-1">You</p>
                             <p class="text-heading-3">@xSquad mark the Alder chair as out of stock and check order #1042</p>
@@ -270,7 +271,7 @@ const faqs = [
         </section>
 
         <!-- FAQ -->
-        <section class="relative section-padding-y" style="background-color: rgb(var(--color-primary) / 0.05)">
+        <section class="relative section-padding-y" style="background-color: color-mix(in srgb, var(--color-primary) 5%, transparent)">
             <Container className="max-w-3xl mx-auto">
                 <h2 class="text-section-title font-bold text-heading-1 mb-12 text-center">
                     Frequently Asked Questions

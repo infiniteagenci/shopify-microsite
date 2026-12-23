@@ -5,11 +5,10 @@ import Paragraph from "../components/shared/Paragraph.astro";
 import Button from "../components/shared/Button.astro";
 import Title from "../components/shared/Title.astro";
 import FAQSchema from "../components/schema/FAQSchema.astro";
-import BreadcrumbListSchema from "../components/schema/BreadcrumbListSchema.astro";
 import Breadcrumbs from "../components/Breadcrumbs.astro";
 
 const seoDescription =
-    "Shopify store audit £25 by London experts. Technical health, SEO, UX review + growth roadmap. 25+ years experience. Limited offer.";
+    "Shopify store audit for $25 by London experts. Technical health, SEO, UX review + growth roadmap. 25+ years experience. Limited offer.";
 
 // FAQs for Schema
 const faqs = [
@@ -31,11 +30,6 @@ const faqs = [
     }
 ];
 
-// Breadcrumb items for Schema
-const breadcrumbs = [
-    { name: "Home", url: "https://infinite.agency/" },
-    { name: "Shopify Store Audit", url: "https://infinite.agency/audit" }
-];
 ---
 
 <Layout
@@ -44,9 +38,6 @@ const breadcrumbs = [
 >
     <!-- FAQ Schema for FAQ section -->
     <FAQSchema faqs={faqs} />
-
-    <!-- BreadcrumbList Schema -->
-    <BreadcrumbListSchema items={breadcrumbs} />
 
     <main class="flex flex-col">
         <Breadcrumbs currentPage="Shopify Store Audit" />
@@ -60,7 +51,7 @@ const breadcrumbs = [
             <Container className="relative z-10">
                 <div class="max-w-4xl mx-auto text-center">
                     <span
-                        class="inline-block px-4 py-2 rounded-full bg-red-100 text-red-600 text-sm font-semibold mb-6 animate-pulse"
+                        class="inline-block px-4 py-2 rounded-full bg-red-100 text-red-700 text-sm font-semibold mb-6 animate-pulse"
                     >
                         Limited Time Offer
                     </span>
@@ -539,7 +530,7 @@ const breadcrumbs = [
                         </div>
                         <div class="relative text-center">
                             <span
-                                class="inline-block px-3 py-1 rounded-full bg-red-100 text-red-600 text-sm font-semibold mb-4 animate-pulse"
+                                class="inline-block px-3 py-1 rounded-full bg-red-100 text-red-700 text-sm font-semibold mb-4 animate-pulse"
                             >
                                 Limited Time Offer
                             </span>

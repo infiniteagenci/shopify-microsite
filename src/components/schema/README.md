@@ -37,14 +37,14 @@ Generates Person schema for team members, authors, and founders.
   jobTitle="Lead Developer"
   description="Shopify expert with 15 years experience"
   image="/images/john.jpg"
-  url="https://infinite.agency/team/john"
+  url="https://shopify.infiniteagenci.com/team/john"
   sameAs={[
     "https://twitter.com/johnsmith",
     "https://linkedin.com/in/johnsmith"
   ]}
   worksFor={{
     name: "Infinite.agency",
-    url: "https://infinite.agency"
+    url: "https://shopify.infiniteagenci.com"
   }}
 />
 ```
@@ -71,14 +71,14 @@ Generates Article schema for blog posts with full metadata.
   dateModified="2024-01-20"
   author={{
     name: "Infinite.agency Team",
-    url: "https://infinite.agency"
+    url: "https://shopify.infiniteagenci.com"
   }}
   publisher={{
     name: "Infinite.agency",
-    logo: "https://infinite.agency/logo.png"
+    logo: "https://shopify.infiniteagenci.com/logo.png"
   }}
   description="Complete guide to Shopify SEO"
-  url="https://infinite.agency/blog/shopify-seo"
+  url="https://shopify.infiniteagenci.com/blog/shopify-seo"
 />
 ```
 
@@ -103,7 +103,7 @@ Generates LocalBusiness schema for business locations.
 <LocalBusinessSchema
   name="Infinite.agency"
   description="London-based Shopify agency"
-  url="https://infinite.agency"
+  url="https://shopify.infiniteagenci.com"
   telephone="+44 20 7123 4567"
   email="hello@infinite.agency"
   address={{
@@ -150,11 +150,11 @@ Generates Service schema for services offered.
   description="Comprehensive Shopify audit and growth strategy"
   provider={{
     name: "Infinite.agency",
-    url: "https://infinite.agency"
+    url: "https://shopify.infiniteagenci.com"
   }}
   serviceType="ProfessionalService"
   areaServed={["London", "United Kingdom", "International"]}
-  url="https://infinite.agency/audit"
+  url="https://shopify.infiniteagenci.com/audit"
 />
 ```
 
@@ -186,11 +186,11 @@ Generates SoftwareApplication schema for apps and software.
     price: "Request Pricing",
     priceCurrency: "GBP"
   }}
-  url="https://infinite.agency/apps#vision-tag"
+  url="https://shopify.infiniteagenci.com/apps#vision-tag"
   image="/images/apps/vision-tag.jpg"
   author={{
     name: "Infinite.agency",
-    url: "https://infinite.agency"
+    url: "https://shopify.infiniteagenci.com"
   }}
   featureList={[
     "Automatic AI-powered alt text generation",
@@ -209,9 +209,9 @@ Generates BreadcrumbList schema for navigation hierarchy.
 **Example:**
 ```astro
 <BreadcrumbListSchema items={[
-  { name: "Home", url: "https://infinite.agency/" },
-  { name: "Services", url: "https://infinite.agency/services" },
-  { name: "Shopify Audit", url: "https://infinite.agency/audit" }
+  { name: "Home", url: "https://shopify.infiniteagenci.com/" },
+  { name: "Services", url: "https://shopify.infiniteagenci.com/services" },
+  { name: "Shopify Audit", url: "https://shopify.infiniteagenci.com/audit" }
 ]} />
 ```
 

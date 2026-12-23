@@ -1,4 +1,6 @@
 ---
+import { Image } from "astro:assets";
+import logo from "../../assets/logo.png";
 import BtnLink from "../shared/BtnLink.astro";
 import Container from "../shared/Container.astro";
 import Navitem from "../shared/Navitem.astro";
@@ -9,27 +11,27 @@ const navItems = [
         text: "Home",
     },
     {
-        href: "/services",
+        href: "/services/",
         text: "Services",
     },
     {
-        href: "/apps",
+        href: "/apps/",
         text: "Shopify Apps",
     },
     {
-        href: "/themes",
+        href: "/themes/",
         text: "Themes",
     },
     {
-        href: "/ai-seo",
+        href: "/ai-seo/",
         text: "AI SEO",
     },
     {
-        href: "/about",
+        href: "/about/",
         text: "About",
     },
     {
-        href: "/blog",
+        href: "/blog/",
         text: "Blog",
     },
     {
@@ -41,18 +43,45 @@ const navItems = [
 
 <header class="absolute inset-x-0 top-0 z-50 py-6">
     <Container>
-        <nav class="w-full flex justify-between gap-6 relative">
+        <nav aria-label="Main" class="w-full flex justify-between items-center gap-3 lg:gap-6 relative">
             <!-- logo -->
-            <div class="min-w-max inline-flex relative">
+            <div class="min-w-max inline-flex relative mr-auto lg:mr-0">
                 <a href="/" class="relative flex items-center">
-                    <img
-                        src="https://infiniteagenci.com/assets/ai-labs-logo-no-bg.png"
-                        alt="Infinite.agency"
+                    <Image
+                        src={logo}
+                        alt=""
+                        width={46}
+                        height={40}
+                        densities={[1, 2]}
+                        loading="eager"
                         class="h-10 w-auto logo-glow"
                     />
                     infinite.agenci
                 </a>
             </div>
+
+            {/* Before the menu in the DOM so focus moves from the button into it */}
+            <button
+                type="button"
+                data-toggle-nav
+                aria-expanded="false"
+                aria-controls="main-menu"
+                class="order-last lg:hidden w-11 h-11 flex flex-col items-center justify-center relative"
+            >
+                <span
+                    id="line1"
+                    class="w-6 h-0.5 rounded-full bg-heading-2 transition-all duration-300 ease-linear"
+                ></span>
+                <span
+                    id="line2"
+                    class="w-6 origin-center mt-1 h-0.5 rounded-full bg-heading-2 transition-all duration-300 ease-linear"
+                ></span>
+                <span
+                    id="line3"
+                    class="w-6 mt-1 h-0.5 rounded-full bg-heading-2 transition-all duration-300 ease-linear"
+                ></span>
+                <span class="sr-only">Menu</span>
+            </button>
 
             <div
                 data-nav-overlay
@@ -62,6 +91,7 @@ const navItems = [
             </div>
             <div
                 data-navbar
+                id="main-menu"
                 class="flex h-0 overflow-hidden lg:!h-auto lg:scale-y-100 duration-300 ease-linear flex-col gap-y-6 gap-x-4 lg:flex-row w-full lg:justify-between lg:items-center absolute lg:relative top-full lg:top-0 bg-body lg:bg-transparent border-x border-x-box-border lg:border-x-0"
             >
                 <ul
@@ -88,8 +118,9 @@ const navItems = [
 
             <div class="min-w-max flex items-center gap-x-3">
                 <button
+                    type="button"
                     data-switch-theme
-                    class="outline-none flex relative text-heading-2 rounded-full p-2 lg:p-3 border border-box-border"
+                    class="flex relative text-heading-2 rounded-full p-2 lg:p-3 border border-box-border"
                 >
                     <svg
                         xmlns="http://www.w3.org/2000/svg"
@@ -120,28 +151,9 @@ const navItems = [
                         ></path>
                     </svg>
 
-                    <span class="sr-only">switch theme</span>
+                    <span class="sr-only">Switch between light and dark theme</span>
                 </button>
 
-                <button
-                    data-toggle-nav
-                    data-open-nav="false"
-                    class="lg:hidden lg:invisible outline-none w-7 h-auto flex flex-col relative"
-                >
-                    <span
-                        id="line1"
-                        class="w-6 h-0.5 rounded-full bg-heading-2 transition-all duration-300 ease-linear"
-                    ></span>
-                    <span
-                        id="line2"
-                        class="w-6 origin-center mt-1 h-0.5 rounded-ful bg-heading-2 transition-all duration-300 ease-linear"
-                    ></span>
-                    <span
-                        id="line3"
-                        class="w-6 mt-1 h-0.5 rounded-ful bg-heading-2 transition-all duration-300 ease-linear"
-                    ></span>
-                    <span class="sr-only">togglenav</span>
-                </button>
             </div>
         </nav>
     </Container>

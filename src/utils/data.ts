@@ -142,7 +142,7 @@ const shopifyApps = [
     </svg>`,
     slug: "xsquads",
     category: "AI Agent",
-    url: "/apps/xsquads",
+    url: "/apps/xsquads/",
     ctaUrl: "https://xsquads.ai/shopify",
     ctaLabel: "Get Started with xSquads",
   },

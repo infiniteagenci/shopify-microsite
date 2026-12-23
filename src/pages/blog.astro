@@ -1,4 +1,5 @@
 ---
+import { responsiveImage } from '../utils/unsplash.ts';
 import "../styles/global.css"
 import Layout from '../layouts/Layout.astro';
 import Container from '../components/shared/Container.astro';
@@ -41,13 +42,17 @@ const categories = [...new Set(blogPosts.map(post => post.data.category))];
       <Container className="max-w-4xl mx-auto">
         <div class="flex flex-wrap justify-center gap-3" id="category-filters">
           <button
+            type="button"
+            aria-pressed="true"
             data-category="all"
-            class="category-btn active px-5 py-2 rounded-full bg-primary text-white font-medium transition-all"
+            class="category-btn active px-5 py-2 rounded-full border border-box-border text-heading-3 font-medium transition-all"
           >
             All Posts
           </button>
           {categories.map(category => (
             <button
+              type="button"
+              aria-pressed="false"
               data-category={category}
               class="category-btn px-5 py-2 rounded-full bg-box-bg border border-box-border text-heading-3 hover:border-primary hover:text-primary transition-all font-medium"
             >
@@ -63,11 +68,11 @@ const categories = [...new Set(blogPosts.map(post => post.data.category))];
       <Container className="max-w-6xl mx-auto">
         <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8" id="blog-posts-grid">
           {blogPosts.map((post) => (
-            <a href={`/blog/${post.slug}`} class="blog-post-card group flex flex-col h-full rounded-3xl bg-box-bg border border-box-border overflow-hidden hover:border-primary/50 transition-all hover:shadow-xl hover:shadow-box-shadow" data-category={post.data.category}>
+            <a href={`/blog/${post.slug}/`} class="blog-post-card group flex flex-col h-full rounded-3xl bg-box-bg border border-box-border overflow-hidden hover:border-primary/50 transition-all hover:shadow-xl hover:shadow-box-shadow" data-category={post.data.category}>
               <!-- Image -->
               <div class="relative aspect-video overflow-hidden">
                 <img
-                  src={post.data.image}
+                  {...responsiveImage(post.data.image, [400, 640, 800], "(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw")}
                   alt={post.data.title}
                   class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
                   loading="lazy"
@@ -108,42 +113,6 @@ const categories = [...new Set(blogPosts.map(post => post.data.category))];
         </div>
       </Container>
     </section>
-
-
-
-    <!-- Featured Topics -->
-    <section class="relative py-20">
-      <Container className="max-w-5xl mx-auto">
-        <h2 class="text-2xl/tight sm:text-3xl/tight font-bold text-heading-1 text-center mb-12">
-          Explore by Topic
-        </h2>
-        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {[
-            { name: "AI & SEO", count: "12 posts", icon: "M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456z" },
-            { name: "Development", count: "8 posts", icon: "M14.25 9.75L16.5 12l-2.25 2.25m-4.5 0L7.5 12l2.25-2.25M6 20.25h12A2.25 2.25 0 0020.25 18V6A2.25 2.25 0 0018 3.75H6A2.25 2.25 0 003.75 6v12A2.25 2.25 0 006 20.25z" },
-            { name: "Ecommerce", count: "15 posts", icon: "M3.75 3v11.25A2.25 2.25 0 006 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0118 16.5h-2.25m-7.5 0h7.5m-7.5 0l-1 3m8.5-3l1 3m0 0l.5 1.5m-.5-1.5h-9.5m0 0l-.5 1.5m.75-9l3-3 2.148 2.148A12.061 12.061 0 0116.5 7.605" },
-            { name: "Growth", count: "10 posts", icon: "M2.25 18L9 11.25l4.306 4.307a11.95 11.95 0 015.814-5.519l2.74-1.22m0 0l-5.94-2.28m5.94 2.28l-2.28 5.941" }
-          ].map((topic) => (
-            <a
-              href="#"
-              class="group p-6 rounded-2xl bg-box-bg border border-box-border hover:border-primary/50 transition-all hover:shadow-lg"
-            >
-              <div class="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center text-primary mb-4 group-hover:scale-110 transition-transform">
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
-                  <path stroke-linecap="round" stroke-linejoin="round" d={topic.icon} />
-                </svg>
-              </div>
-              <h3 class="font-semibold text-heading-1 mb-1 group-hover:text-primary transition-colors">
-                {topic.name}
-              </h3>
-              <p class="text-sm text-heading-3">
-                {topic.count}
-              </p>
-            </a>
-          ))}
-        </div>
-      </Container>
-    </section>
   </main>
 </Layout>
 
@@ -156,9 +125,9 @@ const categories = [...new Set(blogPosts.map(post => post.data.category))];
   }
 
   .category-btn.active {
-    background-color: rgb(var(--primary));
+    background-color: var(--color-primary-solid);
     color: white;
-    border-color: rgb(var(--primary));
+    border-color: var(--color-primary-solid);
   }
 </style>
 
@@ -170,9 +139,13 @@ const categories = [...new Set(blogPosts.map(post => post.data.category))];
   categoryButtons.forEach(button => {
     button.addEventListener('click', () => {
       // Remove active class from all buttons
-      categoryButtons.forEach(btn => btn.classList.remove('active'));
+      categoryButtons.forEach(btn => {
+        btn.classList.remove('active');
+        btn.setAttribute('aria-pressed', 'false');
+      });
       // Add active class to clicked button
       button.classList.add('active');
+      button.setAttribute('aria-pressed', 'true');
 
       const selectedCategory = button.getAttribute('data-category');
 

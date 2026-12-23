@@ -48,12 +48,7 @@ const schema = {
     },
   }),
   ...(serviceType && { serviceType }),
-  ...(areaServed && {
-    areaServed: areaServed.map((area) => ({
-      "@type": "City",
-      name: area,
-    })),
-  }),
+  ...(areaServed && { areaServed }),
   ...(hasOfferCatalog && {
     hasOfferCatalog: {
       "@type": "OfferCatalog",

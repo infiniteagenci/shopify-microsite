@@ -1,0 +1,7 @@
+# Hashed build assets never change at the same URL
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Markdown copies are for AI assistants; the HTML page is the one to index
+/md/*
+  X-Robots-Tag: noindex

@@ -1,4 +1,17 @@
 ---
+import { Image, getImage } from "astro:assets";
+import { absoluteUrl, organizationRef } from "../../utils/schema.ts";
+import glowScreenshot from "../../assets/glow/glow.png";
+import homepage from "../../assets/glow/homepage-desktop.png";
+import productDetail from "../../assets/glow/product-detail-desktop.png";
+import collectionPeptides from "../../assets/glow/collection-peptides-desktop.png";
+import featureBeforeAfter from "../../assets/glow/feature-before-after-desktop.png";
+import featureCountdown from "../../assets/glow/feature-countdown-desktop.png";
+import featureLookbook from "../../assets/glow/feature-lookbook-desktop.png";
+import featureTestimonials from "../../assets/glow/feature-testimonials-desktop.png";
+import featureMegaMenu from "../../assets/glow/feature-mega-menu-desktop.png";
+import featurePredictiveSearch from "../../assets/glow/feature-predictive-search-desktop.png";
+import miniCart from "../../assets/glow/mini-cart-desktop.png";
 import Layout from "../../layouts/Layout.astro";
 import Container from "../../components/shared/Container.astro";
 import Paragraph from "../../components/shared/Paragraph.astro";
@@ -73,52 +86,52 @@ const conversionToolkit = [
 
 const carouselSlides = [
     {
-        src: "/images/glow/homepage-desktop.png",
+        src: homepage,
         alt: "Glow theme homepage for a peptide skincare brand",
         caption: "Homepage — \"The Science of Glow\" hero, featured products and key actives"
     },
     {
-        src: "/images/glow/product-detail-desktop.png",
+        src: productDetail,
         alt: "Glow theme product detail page with buy box and product information",
         caption: "Product detail page — image gallery, variant picker and sticky add-to-cart"
     },
     {
-        src: "/images/glow/collection-peptides-desktop.png",
+        src: collectionPeptides,
         alt: "Glow theme collection page showing peptide products in a grid",
         caption: "Collection pages — filterable product grid with wishlist hearts"
     },
     {
-        src: "/images/glow/feature-before-after-desktop.png",
+        src: featureBeforeAfter,
         alt: "Glow theme before and after results slider section",
         caption: "Before/after slider — visual proof built into the homepage"
     },
     {
-        src: "/images/glow/feature-countdown-desktop.png",
+        src: featureCountdown,
         alt: "Glow theme countdown timer section for launches and offers",
         caption: "Countdown timer — urgency for launches and limited offers"
     },
     {
-        src: "/images/glow/feature-lookbook-desktop.png",
+        src: featureLookbook,
         alt: "Glow theme lookbook gallery section",
         caption: "Lookbook — shoppable image galleries"
     },
     {
-        src: "/images/glow/feature-testimonials-desktop.png",
+        src: featureTestimonials,
         alt: "Glow theme testimonials section with customer quotes",
         caption: "Testimonials — social proof as a native section"
     },
     {
-        src: "/images/glow/feature-mega-menu-desktop.png",
+        src: featureMegaMenu,
         alt: "Glow theme navigation mega menu",
         caption: "Mega menu — organised navigation for large catalogues"
     },
     {
-        src: "/images/glow/feature-predictive-search-desktop.png",
+        src: featurePredictiveSearch,
         alt: "Glow theme predictive search dropdown",
         caption: "Predictive search — products and pages as shoppers type"
     },
     {
-        src: "/images/glow/mini-cart-desktop.png",
+        src: miniCart,
         alt: "Glow theme slide-out cart drawer with free shipping progress",
         caption: "Cart drawer — slide-out basket with free-shipping progress bar"
     }
@@ -136,9 +149,18 @@ const specRows = [
     ["Localisation", "Country & language selectors, multiple locales"],
     ["Accessibility", "Accessibility statement template, semantic markup"]
 ];
+
+const shareImage = await getImage({
+    src: glowScreenshot,
+    width: 1200,
+    height: 630,
+    fit: "cover",
+    position: "top",
+    format: "jpg",
+});
 ---
 
-<Layout title="Glow — Shopify Theme for Beauty & Skincare Brands" description={seoDescription} image="/images/glow/glow.png">
+<Layout title="Glow — Shopify Theme for Beauty & Skincare Brands" description={seoDescription} image={shareImage.src}>
     <FAQSchema faqs={faqs} />
 
     <SoftwareApplicationSchema
@@ -147,10 +169,10 @@ const specRows = [
         applicationCategory="BusinessApplication"
         operatingSystem="Shopify"
         softwareVersion="1.1.0"
-        url={`${Astro.site}themes/glow`}
-        image={`${Astro.site}images/glow/glow.png`}
-        author={{ name: "Infinite Agency" }}
-        publisher={{ name: "Infinite Agency" }}
+        url={absoluteUrl("/themes/glow/")}
+        image={absoluteUrl(shareImage.src)}
+        author={organizationRef}
+        publisher={organizationRef}
         featureList={[
             "Glow Ingredients section",
             "Glow Results section",
@@ -173,7 +195,7 @@ const specRows = [
             <div class="absolute inset-0 bg-gradient-to-br from-rose-500/5 via-transparent to-amber-500/5"></div>
             <Container className="relative z-10">
                 <div class="max-w-4xl mx-auto text-center">
-                    <span class="inline-block px-4 py-2 rounded-full bg-rose-100 text-rose-600 text-sm font-semibold mb-6">
+                    <span class="inline-block px-4 py-2 rounded-full bg-rose-100 text-rose-700 text-sm font-semibold mb-6">
                         Shopify Theme · Beauty & Skincare
                     </span>
                     <h1 class="text-4xl/tight sm:text-5xl/tight md:text-6xl/tight font-bold text-heading-1 mb-6">
@@ -206,7 +228,7 @@ const specRows = [
                     <p class="text-sm text-heading-3 mt-6">
                         Built and maintained by Infinite Agency · Version 1.1.0 ·
                         <a
-                            href="/themes/glow/documentation"
+                            href="/themes/glow/documentation/"
                             class="text-primary underline underline-offset-4 hover:opacity-80 transition-opacity"
                         >Read the documentation</a
                         >
@@ -214,12 +236,13 @@ const specRows = [
                     <div
                         class="mt-12 max-w-3xl mx-auto rounded-2xl overflow-hidden border border-box-border shadow-2xl shadow-rose-500/10"
                     >
-                        <img
-                            src="/images/glow/glow.png"
+                        <Image
+                            src={glowScreenshot}
                             alt="Glow Shopify theme homepage for a peptide skincare brand"
-                            width="779"
-                            height="989"
+                            widths={[400, 640, 768, 1200, 1536]}
+                            sizes="(min-width: 768px) 768px, 100vw"
                             loading="eager"
+                            fetchpriority="high"
                             class="w-full h-auto"
                         />
                     </div>
@@ -243,6 +266,8 @@ const specRows = [
                     <div
                         data-carousel-track
                         class="flex gap-6 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-4 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+                        role="region"
+                        tabindex="0"
                         aria-label="Glow theme screenshots"
                     >
                         {carouselSlides.map((slide, i) => (
@@ -252,12 +277,12 @@ const specRows = [
                                 <div
                                     class="rounded-2xl overflow-hidden border border-box-border bg-box-bg aspect-[4/3]"
                                 >
-                                    <img
+                                    <Image
                                         src={slide.src}
                                         alt={slide.alt}
-                                        width="2000"
-                                        height="1920"
-                                        loading={i === 0 ? "eager" : "lazy"}
+                                        widths={[400, 640, 960, 1280]}
+                                        sizes="(min-width: 768px) 640px, (min-width: 640px) 70vw, 85vw"
+                                        loading="lazy"
                                         class="w-full h-full object-cover object-top"
                                     />
                                 </div>
@@ -288,13 +313,13 @@ const specRows = [
                     </button>
                 </div>
 
-                <div class="flex justify-center gap-2 mt-6">
+                <div class="flex justify-center gap-1 mt-6">
                     {carouselSlides.map((slide, i) => (
                         <button
                             data-carousel-dot
                             aria-label={`Go to screenshot ${i + 1}`}
-                            class="w-2.5 h-2.5 rounded-full bg-box-border transition-colors data-[active]:bg-primary"
-                        ></button>
+                            class="group w-6 h-6 flex items-center justify-center"
+                        ><span class="w-2.5 h-2.5 rounded-full bg-heading-3/40 transition-colors group-data-[active]:bg-primary"></span></button>
                     ))}
                 </div>
             </Container>
@@ -707,8 +732,10 @@ const specRows = [
                 dots.forEach((dot, i) => {
                     if (i === index) {
                         dot.setAttribute("data-active", "");
+                        dot.setAttribute("aria-current", "true");
                     } else {
                         dot.removeAttribute("data-active");
+                        dot.removeAttribute("aria-current");
                     }
                 });
             };
@@ -720,7 +747,6 @@ const specRows = [
                 );
                 track.scrollTo({
                     left: slides[clamped].offsetLeft - track.offsetLeft,
-                    behavior: "smooth",
                 });
             };
 

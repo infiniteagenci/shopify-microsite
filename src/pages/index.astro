@@ -1,16 +1,12 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import Hero from "../components/sections/Hero.astro";
-import Services from "../components/sections/Services.astro";
-import AboutUs from "../components/sections/AboutUs.astro";
-import Features from "../components/sections/Features.astro";
-import CTA from "../components/sections/CTA.astro";
-import Brands from "../components/sections/Brands.astro";
 import Container from "../components/shared/Container.astro";
 import Title from "../components/shared/Title.astro";
 import Paragraph from "../components/shared/Paragraph.astro";
-import Button from "../components/shared/Button.astro";
 import { services, shopifyApps, aboutStats } from "../utils/data.ts";
+import { responsiveImage } from "../utils/unsplash.ts";
+import { Image } from "astro:assets";
+import heroImage from "../assets/hero-team.webp";
 import { getCollection } from "astro:content";
 
 // Get latest blog posts for the homepage
@@ -27,7 +23,7 @@ const seoDescription =
 ---
 
 <Layout
-    title="Shopify Experts | Custom Themes, Apps & AI SEO"
+    title="Shopify Experts in London"
     description={seoDescription}
 >
     <main class="flex flex-col section-gap-y overflow-hidden">
@@ -62,13 +58,13 @@ const seoDescription =
                     <div class="mt-10 w-full flex max-w-md mx-auto lg:mx-0">
                         <div class="flex sm:flex-row flex-col gap-5 w-full">
                             <a
-                                href="/services"
+                                href="/services/"
                                 class="btn-primary glow-button text-black flex justify-center w-full sm:w-max px-8 py-4"
                             >
                                 Explore Services
                             </a>
                             <a
-                                href="/apps"
+                                href="/apps/"
                                 class="btn-secondary flex justify-center w-full sm:w-max px-8 py-4"
                             >
                                 Our Apps
@@ -79,11 +75,13 @@ const seoDescription =
                 <div
                     class="flex flex-1 lg:w-1/2 lg:h-auto relative lg:max-w-none lg:mx-0 mx-auto max-w-3xl"
                 >
-                    <img
-                        src="/images/image1.webp"
+                    <Image
+                        src={heroImage}
                         alt="Infinite.agency Shopify development team in London"
-                        width="2350"
-                        height="2359"
+                        widths={[400, 640, 771]}
+                        sizes="(min-width: 1280px) 600px, (min-width: 1024px) 50vw, 100vw"
+                        loading="eager"
+                        fetchpriority="high"
                         class="lg:absolute lg:w-full lg:h-full rounded-3xl object-cover lg:max-h-none max-h-96"
                     />
                 </div>
@@ -127,7 +125,7 @@ const seoDescription =
                             <div class="box card-hover">
                                 <div
                                     class="w-12 h-12 rounded-xl flex items-center justify-center text-primary mb-4"
-                                    style="background-color: rgb(var(--color-primary) / 0.1)"
+                                    style="background-color: color-mix(in srgb, var(--color-primary) 10%, transparent)"
                                 >
                                     <div
                                         set:html={service.icon}
@@ -146,7 +144,7 @@ const seoDescription =
                 </div>
                 <div class="text-center">
                     <a
-                        href="/services"
+                        href="/services/"
                         class="inline-flex items-center gap-2 text-primary font-semibold hover:gap-3 transition-all"
                     >
                         View All Services
@@ -202,10 +200,10 @@ const seoDescription =
                                     {app.description}
                                 </p>
                                 <a
-                                    href="/apps"
+                                    href={app.url ?? `/apps/#${app.slug}`}
                                     class="inline-flex items-center gap-2 text-primary font-semibold text-sm hover:gap-3 transition-all"
                                 >
-                                    Learn More
+                                    Learn about {app.name}
                                     <svg
                                         xmlns="http://www.w3.org/2000/svg"
                                         fill="none"
@@ -242,7 +240,7 @@ const seoDescription =
                     <div class="box">
                         <div
                             class="w-16 h-16 mx-auto mb-4 rounded-xl flex items-center justify-center"
-                            style="background-color: rgb(var(--color-primary) / 0.1); color: var(--color-primary)"
+                            style="background-color: color-mix(in srgb, var(--color-primary) 10%, transparent); color: var(--color-primary)"
                         >
                             <svg
                                 xmlns="http://www.w3.org/2000/svg"
@@ -269,7 +267,7 @@ const seoDescription =
                     <div class="box">
                         <div
                             class="w-16 h-16 mx-auto mb-4 rounded-xl flex items-center justify-center"
-                            style="background-color: rgb(var(--color-primary) / 0.1); color: var(--color-primary)"
+                            style="background-color: color-mix(in srgb, var(--color-primary) 10%, transparent); color: var(--color-primary)"
                         >
                             <svg
                                 xmlns="http://www.w3.org/2000/svg"
@@ -296,7 +294,7 @@ const seoDescription =
                     <div class="box">
                         <div
                             class="w-16 h-16 mx-auto mb-4 rounded-xl flex items-center justify-center"
-                            style="background-color: rgb(var(--color-primary) / 0.1); color: var(--color-primary)"
+                            style="background-color: color-mix(in srgb, var(--color-primary) 10%, transparent); color: var(--color-primary)"
                         >
                             <svg
                                 xmlns="http://www.w3.org/2000/svg"
@@ -325,87 +323,89 @@ const seoDescription =
             </Container>
         </section>
 
-        <!-- CTA Section -->
-<section id="contact" class="relative section-padding-y">
-    <Container className="max-w-4xl mx-auto text-center">
-        <div class="cta-box">
-            <h2 class="text-section-title font-bold text-heading-1 mb-6">
-                Ready to Grow Your Shopify Store?
-            </h2>
-            <Paragraph className="text-lg mb-8">
-                Get a consultation from our London team. We'll help you identify
-                opportunities and create a roadmap for success.
-            </Paragraph>
-            <a
-                href="https://forms.gle/f4VL7etjU2psfh8o9"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn-primary glow-button gradient-button inline-flex justify-center items-center px-8 py-4 text-black"
-            >
-                Get Started
-            </a>
-        </div>
-    </Container>
-</section>
-
-<!-- Latest from Blog -->
-<section id="blog" class="relative section-padding-y">
-    <Container className="space-y-10">
-        <div class="text-center max-w-3xl mx-auto space-y-4">
-            <Title>Latest Insights</Title>
-            <Paragraph
-                >Expert tips on Shopify, AI SEO, and eCommerce growth from our
-                London team.</Paragraph
-            >
-        </div>
-        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
-            {
-                latestPosts.map((post) => (
-                    <a
-                        href={`/blog/${post.slug}`}
-                        class="group box card-hover flex flex-col h-full"
+        <!-- Latest from Blog -->
+        <section id="blog" class="relative section-padding-y">
+            <Container className="space-y-10">
+                <div class="text-center max-w-3xl mx-auto space-y-4">
+                    <Title>Latest Insights</Title>
+                    <Paragraph
+                        >Expert tips on Shopify, AI SEO, and eCommerce growth from our
+                        London team.</Paragraph
                     >
-                        <div class="relative aspect-video rounded-xl mb-4 overflow-hidden">
-                            <img
-                                src={post.data.image}
-                                alt={post.data.title}
-                                class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-                                loading="lazy"
-                            />
-                            <span class="absolute top-3 left-3 px-3 py-1 text-xs font-semibold bg-primary/90 backdrop-blur-sm text-white rounded-full">
-                                {post.data.category}
-                            </span>
-                        </div>
-                        <h3 class="text-lg font-semibold text-heading-1 mb-2 group-hover:text-primary transition-colors">
-                            {post.data.title}
-                        </h3>
-                        <p class="text-sm text-heading-3 flex-1">
-                            {post.data.description}
-                        </p>
+                </div>
+                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                    {
+                        latestPosts.map((post) => (
+                            <a
+                                href={`/blog/${post.slug}/`}
+                                class="group box card-hover flex flex-col h-full"
+                            >
+                                <div class="relative aspect-video rounded-xl mb-4 overflow-hidden">
+                                    <img
+                                        {...responsiveImage(post.data.image, [400, 640, 800], "(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw")}
+                                        alt={post.data.title}
+                                        class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                                        loading="lazy"
+                                    />
+                                    <span class="absolute top-3 left-3 px-3 py-1 text-xs font-semibold bg-primary/90 backdrop-blur-sm text-white rounded-full">
+                                        {post.data.category}
+                                    </span>
+                                </div>
+                                <h3 class="text-lg font-semibold text-heading-1 mb-2 group-hover:text-primary transition-colors">
+                                    {post.data.title}
+                                </h3>
+                                <p class="text-sm text-heading-3 flex-1">
+                                    {post.data.description}
+                                </p>
+                            </a>
+                        ))
+                    }
+                </div>
+                <div class="text-center">
+                    <a
+                        href="/blog/"
+                        class="inline-flex items-center gap-2 text-primary font-semibold hover:gap-3 transition-all"
+                    >
+                        View All Articles
+                        <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                            stroke-width="2"
+                            stroke="currentColor"
+                            class="icon-sm"
+                        >
+                            <path
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"></path>
+                        </svg>
                     </a>
-                ))
-            }
-        </div>
-        <div class="text-center">
-            <a
-                href="/blog"
-                class="inline-flex items-center gap-2 text-primary font-semibold hover:gap-3 transition-all"
-            >
-                View All Articles
-                <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke-width="2"
-                    stroke="currentColor"
-                    class="icon-sm"
-                >
-                    <path
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"></path>
-                </svg>
-            </a>
-        </div>
-    </Container>
-</section>
+                </div>
+            </Container>
+        </section>
+
+        <!-- CTA Section -->
+        <section id="contact" class="relative section-padding-y">
+            <Container className="max-w-4xl mx-auto text-center">
+                <div class="cta-box">
+                    <h2 class="text-section-title font-bold text-heading-1 mb-6">
+                        Ready to Grow Your Shopify Store?
+                    </h2>
+                    <Paragraph className="text-lg mb-8">
+                        Get a consultation from our London team. We'll help you identify
+                        opportunities and create a roadmap for success.
+                    </Paragraph>
+                    <a
+                        href="https://forms.gle/f4VL7etjU2psfh8o9"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="btn-primary glow-button gradient-button inline-flex justify-center items-center px-8 py-4 text-black"
+                    >
+                        Get Started
+                    </a>
+                </div>
+            </Container>
+        </section>
+    </main>
+</Layout>
